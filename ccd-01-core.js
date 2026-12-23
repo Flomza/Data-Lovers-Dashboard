@@ -46,6 +46,7 @@
     weekStep: 'one',         // paging by weeks: one = move one week per click | page = move a full page
     gpaRound: 'normal',      // GPA shown to 3 decimals: normal | down | up
     v021: false,             // 0.2.1 migration done
+    setupDone: false,        // first-run setup finished or skipped
     showUndated: true,       // list assignments that have no due date (at the end)
     warnLate: true,          // flag assignments not due at 11:59 PM
     lateMode: 'prev_copy',   // prev_copy = copy as the day before | real = never move | prev_all = move on the dashboard too

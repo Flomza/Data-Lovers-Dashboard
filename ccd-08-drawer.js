@@ -6,6 +6,65 @@
   const editScale = () => (scaleTarget === 'default' ? S.scale : S.courseScales[scaleTarget]);
   const setEditScale = (arr) => { if (scaleTarget === 'default') S.scale = arr; else S.courseScales[scaleTarget] = arr; };   // drawer only: edits the draft, saved on Apply
 
+  // ----- first-run setup: the settings panel, one topic at a time -----
+  // sections: whole settings sections shown; keys: single settings (data-set) shown with their explanation line
+  const WIZ = [
+    { title: 'Welcome to Data Lovers Dashboard', sections: [], keys: [], intro: true,
+      text: `<p>This dashboard replaces your Canvas home page with your grades, GPA, coursework and notifications in one place.</p>
+        <p>This short setup goes through the settings that matter most, one topic at a time, and explains what each one does. Nothing is saved until you press <b>Finish</b>, and everything can be changed later in <b>Settings</b> (the button at the top right of the dashboard).</p>
+        <p><b>Used the dashboard before?</b> Import the settings file you exported (Settings &gt; Backup). Every step fills in from it, and you can press Finish straight away.</p>` },
+    { title: 'Your classes and credits', sections: ['courses'], keys: [],
+      text: `<p><b>Term:</b> which term's classes the dashboard shows.</p>
+        <p><b>Eye:</b> hides a class from the dashboard (for example chapel or an orientation course). Hidden classes still count toward GPA unless they have 0 credits.</p>
+        <p><b>Credits:</b> how much each class counts in your GPA. Tick <b>No credit</b> for classes that don't count toward GPA.</p>
+        <p><b>Arrows</b> change the order of the class cards. The <b>pencil</b> sets a nickname, which is saved in Canvas itself.</p>` },
+    { title: 'Grades and GPA', sections: ['grades'], keys: [],
+      text: `<p><b>Score shown:</b> "Graded work only" is your current grade, counting only what has been graded (what Canvas shows by default). "Final" counts ungraded work as 0, like an end-of-term grade if nothing else were turned in.</p>
+        <p><b>Grading scale:</b> the percentage needed for each letter, and the grade points each letter is worth in your GPA. Choose a class in the scale menu to give it its own scale if its syllabus differs.</p>
+        <p><b>Rounding:</b> whether a percentage is rounded before picking the letter, and how the GPA is rounded to 3 decimals.</p>` },
+    { title: 'Class cards', sections: [], keys: ['titleMode', 'showTeacher'],
+      text: `<p><b>Course title:</b> what each class card is called. With a nickname, you can show the nickname with the official name underneath (or the other way round).</p>
+        <p><b>Teacher names</b> appear in small text under the title. For classes with more than one teacher, choose which ones under Term &amp; courses in Settings.</p>` },
+    { title: 'Dates and times', sections: ['dates'], keys: [],
+      text: `<p>How dates and times are written everywhere on the dashboard and in anything you copy or export: the order of day, month and year, the separator, 12- or 24-hour time, and how weekdays are written.</p>` },
+    { title: 'The coursework list', sections: ['work'], keys: [],
+      text: `<p>Coursework is listed by due date, a week at a time, and opens on the current week.</p>
+        <p><b>Prev / Next</b> move one week (with several weeks per page, the next week slides in at the bottom; you can switch to a full page at a time). <b>This week</b> jumps back to today's week, or to the next week that has work, or at the end of a term to the last one. The first and last buttons go to the start and to the last dated week. Assignments with no due date come after that, on their own page. You can also type a week number into the page box.</p>
+        <p>The chips above the list choose what is shown (not submitted, missing, submitted). Instead of weeks, you can page by a fixed number of items.</p>
+        <p><b>Pins:</b> the pin icon on an assignment shows a copy of it in another week, for example to plan an undated assignment. Pin it to this week, to whichever week is current, or to any week of the term. The original stays where it is, and copying a week includes its pinned assignments.</p>` },
+    { title: 'Due times', sections: ['due'], keys: [],
+      text: `<p>Most work is due at 11:59 PM, so a deadline at 8:00 AM is easy to miss. <b>The warning</b> marks anything due at another time.</p>
+        <p><b>The cutoff</b> handles work due early in the day: it can be listed on the day before, so it lands where you actually need to do it.</p>
+        <p><b>Finish-by reminders</b> set a target before each deadline (for example 1 day early). They show on the dashboard and can be added to copied lists.</p>` },
+    { title: 'Hover previews', sections: [], keys: ['notifPreview', 'workPreview'],
+      text: `<p>Hold the mouse over a notification to read the whole message, or over an assignment to see its details and instructions, without leaving the dashboard.</p>` },
+    { title: 'Search', sections: [], keys: ['typeToSearch'],
+      text: `<p>The search box at the top finds classes, course pages, assignments and notifications. Use the arrow keys and Enter to open a result, and Esc to jump to the search box from anywhere on the dashboard.</p>
+        <p><b>From any tab:</b> type <b>cc</b> and a space in the browser's address bar, then your words. Enter opens the best match. Open the dashboard once first so it knows your classes.</p>` },
+    { title: 'Copying and exporting', sections: [], keys: ['weekSepMd'],
+      text: `<p>The copy button in the Coursework header copies the list as markdown, ready to paste into notes or a to-do app; each week and each assignment also has its own copy button. The download button saves the list as a CSV file for Excel or Google Sheets.</p>
+        <p>Exports follow the filters and sort you have chosen. What each copied line contains (checkbox, link, course, dates, points and more) can be changed in Settings &gt; Coursework markdown.</p>` },
+    { title: 'Privacy blur', sections: ['privacy'], keys: [],
+      text: `<p>The <b>Blur</b> button at the top hides private things on the dashboard, for screen sharing or working in public. Choose what it hides and how. With hover-to-reveal turned on, holding the mouse over something shows it.</p>
+        <p>You're all set. Press <b>Finish</b> to save; you can run this setup again from Settings &gt; Backup.</p>` },
+  ];
+  let wizStep = null;   // index into WIZ while the setup is showing, otherwise null
+  function wizFilter(aside) {   // hide everything in the panel that isn't part of the current step
+    const st = WIZ[wizStep];
+    aside.classList.add('ccd-wiz');
+    const sel = st.keys.map((k) => `[data-set="${k}"]`).join(',');
+    let whole = false, lastKept = false;
+    [...aside.children].forEach((el) => {
+      if (el.classList.contains('ccd-drawer-top') || el.classList.contains('ccd-foot')) return;
+      if (el.tagName === 'H3') { whole = st.sections.includes((el.id || '').replace('ccd-s-', '')); el.classList.add('ccd-wiz-hide'); lastKept = false; return; }
+      let keep = whole;
+      if (!keep && sel && (el.matches(sel) || el.querySelector(sel))) keep = true;
+      else if (!keep && el.tagName === 'SMALL' && lastKept) keep = true;   // the explanation under a shown setting
+      el.classList.toggle('ccd-wiz-hide', !keep);
+      lastKept = keep && !whole;
+    });
+  }
+
   function renderDrawer() {
     if (!drawerOpen) return '';
     const tc = orderedTerm();
@@ -18,10 +77,16 @@
     const dc = dirtyCount();
     return `<div class="ccd-scrim" data-act="closedrawer"></div>
     <aside class="ccd-drawer">
-      <div class="ccd-drawer-top">
+      ${wizStep !== null ? `<div class="ccd-drawer-top ccd-wiz-head">
+        <small>Setup · step ${wizStep + 1} of ${WIZ.length}</small>
+        <div class="ccd-wiz-dots">${WIZ.map((_, i) => `<span class="${i === wizStep ? 'on' : i < wizStep ? 'done' : ''}"></span>`).join('')}</div>
+        <h2>${WIZ[wizStep].title}</h2>
+        <div class="ccd-wiz-text">${WIZ[wizStep].text}</div>
+        ${WIZ[wizStep].intro ? '<div class="ccd-row"><button data-act="importset">Import a settings file…</button></div>' : ''}
+      </div>` : `<div class="ccd-drawer-top">
         <div class="ccd-row"><h2>Dashboard settings</h2><button data-act="closedrawer">Close</button></div>
         <div class="ccd-toc">${SECTIONS.map(([k, l]) => `<button data-act="jump" data-to="ccd-s-${k}">${l}</button>`).join('')}</div>
-      </div>
+      </div>`}
 
       <h3 id="ccd-s-courses">Term &amp; courses</h3>
       <div class="ccd-row"><label>Term</label><select data-set="termId">${terms().map((t) => `<option value="${esc(t.id)}" ${t.id === String(S.termId) ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></div>
@@ -39,7 +104,8 @@
           <button class="ccd-ico ccd-eye" data-act="vis" data-id="${c.id}" title="${hid ? 'Hidden on the dashboard - click to show' : 'Shown on the dashboard - click to hide'}" aria-pressed="${!hid}">${hid ? ICON_EYE_OFF : ICON_EYE}</button>
           <span class="ccd-mv"><button class="ccd-ico" data-act="mvup" data-id="${c.id}" ${ci === 0 ? 'disabled' : ''} title="Move up" aria-label="Move up">▲</button><button class="ccd-ico" data-act="mvdown" data-id="${c.id}" ${ci === tc.length - 1 ? 'disabled' : ''} title="Move down" aria-label="Move down">▼</button></span>
           <div class="ccd-cn">${nameHtml}${S.showTeacher && (c.teachers || []).length > 1 ? `<div class="ccd-teach"><small>Teachers on the card:</small>${c.teachers.map((t) => `<label><input type="checkbox" data-teach="${esc(c.id)}|${esc(t.id)}" ${(S.teacherHide[c.id] || {})[t.id] ? '' : 'checked'}> <span data-bl="people">${esc(mt('people', t.name))}</span></label>`).join('')}</div>` : ''}</div>
-          <label class="ccd-cr">Credits<input type="number" min="0" step="0.5" data-bl="credits" title="Credits (0 = excluded from GPA)" data-credits="${c.id}" ${fillerOn('credits') ? 'disabled value="0"' : `value="${creditsOf(c)}"`}></label>
+          <span class="ccd-crw"><label class="ccd-cr">Credits<input type="number" min="0" step="0.5" data-bl="credits" title="Credits (0 = excluded from GPA)" data-credits="${c.id}" ${fillerOn('credits') ? 'disabled value="0"' : `value="${creditsOf(c)}"`}></label>
+          <label class="ccd-zero" title="Doesn't count toward GPA (0 credits)"><input type="checkbox" data-zero="${c.id}" ${fillerOn('credits') ? 'disabled' : ''} ${!fillerOn('credits') && Number(creditsOf(c)) === 0 ? 'checked' : ''}> No credit</label></span>
         </div>`;
       }).join('') || '<small>No courses in this term.</small>'}
       <small>Credits of 0 are left out of GPA. Hidden courses still count toward GPA unless set to 0 credits.</small>
@@ -150,10 +216,16 @@
       <div class="ccd-row"><label>Theme</label><select data-set="theme">${['auto', 'light', 'dark'].map((t) => `<option ${S.theme === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
       <h3 id="ccd-s-backup">Backup</h3>
       <div class="ccd-row"><label>Settings file</label><span class="ccd-inl"><button data-act="exportset">Export settings</button><button data-act="importset">Import settings…</button><input type="file" accept="application/json,.json" data-importfile hidden></span></div>
+      <div class="ccd-row"><label>First-run setup</label><button data-act="wizard">Run the setup again</button></div>
       <small>Export saves every dashboard setting to a .json file (nicknames live in Canvas itself and are not included). Import loads a file into the panel so you can check it, then Apply.</small>
       <div class="ccd-foot">
-        <span>${dc ? `${dc} unsaved change${dc > 1 ? 's' : ''}` : 'No unsaved changes'}</span>
-        <div class="ccd-foot-btns">
+        <span>${wizStep !== null ? 'Saved when you press Finish' : dc ? `${dc} unsaved change${dc > 1 ? 's' : ''}` : 'No unsaved changes'}</span>
+        ${wizStep !== null ? `<div class="ccd-foot-btns">
+          <button data-act="wizskip" title="Close the setup and keep what you've chosen so far">Skip the rest</button>
+          <button data-act="wizback" ${wizStep === 0 ? 'disabled' : ''}>Back</button>
+          ${wizStep === WIZ.length - 1 ? '<button class="ccd-primary" data-act="wizfinish">Finish</button>' : '<button class="ccd-primary" data-act="wiznext">Next</button>'}
+        </div>` : ''}
+        <div class="ccd-foot-btns"${wizStep !== null ? ' hidden' : ''}>
           <button data-act="revertall" ${dc ? '' : 'disabled'} title="Undo everything you changed since you opened Settings or last applied">Revert all changes</button>
           <button data-act="cancel">Cancel</button>
           <button data-act="apply" ${dc ? '' : 'disabled'}>Apply</button>

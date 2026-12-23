@@ -201,6 +201,7 @@ function ccdInitPrivacy() {
   if (S.blurHover === true || S.blurHover === 'filler') S.blurHover = 'real'; else if (!S.blurHover) S.blurHover = 'off';
   normMd();
   if (!S.v43) { S.v43 = true; saveSettings(); }
+  if (stored.settings && !('setupDone' in stored.settings)) { S.setupDone = true; saveSettings(); }   // already using the dashboard: no first-run setup
   if (!S.v021) {   // 0.2.1: settings still at the old default move to the new default; anything changed by hand stays
     if (stored.settings) {
       const OLD = { showTeacher: false, titleMode: 'nickname', dateFmt: 'iso', dateOrder: 'YMD', dateDelim: '-', typeToSearch: false, recOn: false, weekStart: 0,

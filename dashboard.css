@@ -515,3 +515,18 @@ input.ccd-bar-input, .bl-mode-bars [data-bl][type="number"] { color:transparent 
 /* ---- v0.2.1: a setting whose choices are too long to share a line with the label ---- */
 .ccd-row.ccd-row-stack { flex-direction:column; align-items:stretch; gap:4px; }
 #ccd-root .ccd-row.ccd-row-stack select { width:100%; }
+
+/* ---- v0.2.2: first-run setup (the settings panel, one step at a time) ---- */
+.ccd-wiz-hide, .ccd-foot-btns[hidden] { display:none !important; }
+.ccd-wiz .ccd-unsaved { display:none !important; }
+.ccd-wiz-head { display:flex; flex-direction:column; gap:6px; padding-top:18px; }
+.ccd-wiz-head h2 { margin:2px 0 0; font-size:19px; }
+.ccd-wiz-head > small { color:var(--muted); text-transform:uppercase; letter-spacing:.04em; font-size:11px; }
+.ccd-wiz-text { font-size:13px; line-height:1.5; color:var(--text); }
+.ccd-wiz-text p { margin:0 0 7px; }
+.ccd-wiz-dots { display:flex; gap:4px; }
+.ccd-wiz-dots span { flex:1; height:4px; border-radius:2px; background:var(--line); }
+.ccd-wiz-dots span.done { background:var(--accent); opacity:.45; }
+.ccd-wiz-dots span.on { background:var(--accent); }
+.ccd-crw { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
+.ccd-zero { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; color:var(--muted); white-space:nowrap; }

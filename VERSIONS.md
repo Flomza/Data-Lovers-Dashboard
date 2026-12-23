@@ -2,6 +2,22 @@
 
 Newest first.
 
+## 0.2.2
+- **First-run setup:** the first time the dashboard opens after installing, the settings panel walks through 11 short steps, each explaining what its settings do:
+  1. Welcome, with "Import a settings file" for anyone who used the dashboard before
+  2. Term, hidden classes and credits
+  3. Grades and GPA (current vs final grade, grading scale, rounding)
+  4. Class card titles and teacher names
+  5. Dates and times
+  6. How the coursework list pages, plus pins
+  7. Due times and finish-by reminders
+  8. Hover previews
+  9. Search, including the `cc` address-bar search
+  10. Copying and exporting
+  11. Privacy blur
+  Nothing is saved until Finish. "Skip the rest" keeps what's been chosen so far. It can be run again from Settings > Backup. People already using the dashboard don't see it.
+- **Credits:** a "No credit" tick next to each class's credits (0 credits: left out of GPA).
+
 ## 0.2.1
 - **New defaults** (new installs; existing installs get them once for every setting still at the old default, while anything changed by hand stays):
   - Teacher names on class cards, all teachers shown.

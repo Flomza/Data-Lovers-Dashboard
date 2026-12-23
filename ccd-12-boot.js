@@ -48,6 +48,7 @@ async function ccdRun() {
     if (q) { searchQ = q; searchOpen = true; srActive = 0; focusSearchOnce = true; }   // ?ccq= stays in the address, so reloading brings the search back
   } catch (e) { /* ignore */ }
   await reload();
+  if (!S.setupDone && !drawerOpen) openWizard();   // first time on the dashboard after installing: guided setup
   try { sessionStorage.removeItem('ccd_retry'); } catch (e) { /* ignore */ }
 }
 

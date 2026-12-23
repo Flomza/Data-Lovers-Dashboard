@@ -20,8 +20,10 @@
 
   // ----- settings drawer: edits go to a draft; Apply saves them, Cancel throws them away -----
   function openDrawer() { D = clone(S); base = clone(S); nickDraft = {}; editingNick = null; scaleTarget = 'default'; drawerOpen = true; render(); }
-  function closeDrawer() { drawerOpen = false; D = null; base = null; nickDraft = {}; editingNick = null; render(); }
-  function requestClose() { if (dirtyCount() && !window.confirm('Discard your unsaved settings changes?')) return; closeDrawer(); }
+  function openWizard() { wizStep = 0; if (drawerOpen) refreshDrawer(); else openDrawer(); }
+  function closeDrawer() { wizStep = null; drawerOpen = false; D = null; base = null; nickDraft = {}; editingNick = null; render(); }
+  function requestClose() { if (wizStep !== null) return;   // the setup only closes with Skip or Finish
+    if (dirtyCount() && !window.confirm('Discard your unsaved settings changes?')) return; closeDrawer(); }
   // a nickname still being typed (pencil open, no tick pressed yet) counts as an edit
   function commitOpenNick() {
     if (!editingNick) return;
@@ -86,6 +88,7 @@
   // add "unsaved" + undo button beside every setting that differs from the baseline
   function decorateDrawer(scope) {
     if (!D || !scope) return;
+    if (wizStep !== null) wizFilter(scope);
     const diff = (a, b) => JSON.stringify(a) !== JSON.stringify(b);
     const inList = (arr, v) => (arr || []).includes(v);
     const mk = (kind, k) => { const w = document.createElement('span'); w.className = 'ccd-unsaved'; w.innerHTML = `<span class="ccd-pend">unsaved</span><button type="button" class="ccd-ico ccd-undo" data-act="undo" data-kind="${kind}" data-k="${esc(k)}" title="Undo this change" aria-label="Undo this change">${ICON_UNDO}</button>`; return w; };
@@ -109,6 +112,9 @@
     if (!el) return;
     const a = el.dataset.act;
     if (a === 'closedrawer' || a === 'cancel') return requestClose();
+    if (a === 'wiznext' || a === 'wizback') { wizStep = Math.max(0, Math.min(WIZ.length - 1, wizStep + (a === 'wiznext' ? 1 : -1))); refreshDrawer(); const d = root.querySelector('.ccd-drawer'); if (d) d.scrollTop = 0; return; }
+    if (a === 'wizfinish' || a === 'wizskip') { wizStep = null; S.setupDone = true; saveSettings(); return applyDrawer(true); }
+    if (a === 'wizard') { openWizard(); const d = root.querySelector('.ccd-drawer'); if (d) d.scrollTop = 0; return; }
     if (a === 'apply') return applyDrawer(false);
     if (a === 'applyclose') return applyDrawer(true);
     if (a === 'exportset') return exportSettings();
@@ -155,6 +161,11 @@
         if (t.checked) delete h[tid]; else h[tid] = true;
         S.teacherHide = Object.assign({}, S.teacherHide, { [cid]: h });
         if (!Object.keys(h).length) delete S.teacherHide[cid];
+      }
+      else if (t.dataset.zero) {   // "No credit": 0 credits; untick to go back to the default
+        const cr = Object.assign({}, S.credits);
+        if (t.checked) cr[t.dataset.zero] = 0; else delete cr[t.dataset.zero];
+        S.credits = cr;
       }
       else if (t.dataset.credits) S.credits[t.dataset.credits] = Math.max(0, parseFloat(t.value) || 0);
       else if (t.dataset.mdfmt) { const f = S.mdFields.find((x) => x.id === t.dataset.mdfmt); if (f) f.fmt = t.value; }
