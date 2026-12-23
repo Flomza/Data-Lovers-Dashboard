@@ -14,10 +14,15 @@
   const modes = () => (S.scoreMode === 'both' ? ['current', 'final'] : [S.scoreMode]);
   const modeLabel = { current: 'graded', final: 'final' };
 
+  function fmtGpa(v) {   // 3 decimals; rounding as chosen in Settings > Grades
+    if (v == null) return '—';
+    const f = 1000, x = S.gpaRound === 'down' ? Math.floor(v * f + 1e-9) / f : S.gpaRound === 'up' ? Math.ceil(v * f - 1e-9) / f : Math.round(v * f) / f;
+    return x.toFixed(3);
+  }
   function gpaChip(title, list) {
     const parts = modes().map((m) => {
       const r = gpaOf(list, m);
-      return `<b data-bl="gpa">${blurring('gpa') ? shield(r.gpa == null ? '—' : r.gpa.toFixed(2), '0.00') : r.gpa == null ? '—' : r.gpa.toFixed(2)}</b>${S.scoreMode === 'both' ? `<small>${modeLabel[m]}</small>` : ''}`;
+      return `<b data-bl="gpa">${blurring('gpa') ? shield(fmtGpa(r.gpa), '0.000') : fmtGpa(r.gpa)}</b>${S.scoreMode === 'both' ? `<small>${modeLabel[m]}</small>` : ''}`;
     });
     return `<div class="ccd-gpa"><small>${title}</small>${parts.join('<span class="sep">|</span>')}<small data-bl="credits">${blurring('credits') ? shield(gpaOf(list, 'current').cr, '00') : esc(gpaOf(list, 'current').cr)} cr</small></div>`;
   }

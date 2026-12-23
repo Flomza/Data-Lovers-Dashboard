@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 0.2.1
+- **New defaults** (new installs; existing installs get them once for every setting still at the old default, while anything changed by hand stays):
+  - Teacher names on class cards, all teachers shown.
+  - Course title: nickname, with the original name underneath.
+  - Dates: month/day/year with `/`, 4-digit year, 12-hour clock, full weekday.
+  - Weeks start on Monday.
+  - "Finish by" reminder on, 1 day before each deadline.
+  - Start searching as soon as you type.
+  - Privacy blur hides only grades, GPA, people's names, and feedback scores, grade impact and comments. The other categories are still in Settings > Privacy blur.
+- **Week headers:** separate switches for the dashboard (Settings > Coursework list) and the markdown copy (Settings > Coursework markdown), both on by default, with clearer wording about what each one does.
+- **Paging by weeks:** Prev / Next now moves one week at a time, even with several weeks per page (the next week comes in at the bottom). "A full page at a time" is still available in Settings > Coursework list.
+- **GPA:** shown to 3 decimals, with a choice of rounding normally, down or up (Settings > Grades).
+- **Fixed:** the "Due earlier than the cutoff" choices were cut off in Settings. The choice now has its own line, with an explanation of each option.
+- **Fixed:** pinned assignments stay in their week when the week's start day changes.
+
 ## 0.2.0 - 2026-12-22 - First public release
 First public version of **Data Lovers Dashboard**, an unofficial dashboard that replaces the Canvas LMS home page at `<school>.instructure.com`.
 

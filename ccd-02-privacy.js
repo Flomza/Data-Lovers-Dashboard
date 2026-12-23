@@ -201,6 +201,16 @@ function ccdInitPrivacy() {
   if (S.blurHover === true || S.blurHover === 'filler') S.blurHover = 'real'; else if (!S.blurHover) S.blurHover = 'off';
   normMd();
   if (!S.v43) { S.v43 = true; saveSettings(); }
+  if (!S.v021) {   // 0.2.1: settings still at the old default move to the new default; anything changed by hand stays
+    if (stored.settings) {
+      const OLD = { showTeacher: false, titleMode: 'nickname', dateFmt: 'iso', dateOrder: 'YMD', dateDelim: '-', typeToSearch: false, recOn: false, weekStart: 0,
+        blurCats: ['grades', 'gpa', 'credits', 'courses', 'assign', 'points', 'ntitle', 'people', 'messages', 'feedback', 'instr'] };
+      const same = (a, b) => (Array.isArray(a) && Array.isArray(b) ? a.length === b.length && b.every((x) => a.includes(x)) : a === b);
+      Object.keys(OLD).forEach((k) => { if (same(S[k], OLD[k]) || (k === 'blurCats' && same(S[k], OLD[k].filter((x) => x !== 'instr')))) S[k] = JSON.parse(JSON.stringify(DEFAULTS[k])); });
+    }
+    delete S.weekSep;   // replaced by weekSepDash + weekSepMd (both on)
+    S.v021 = true; S.v011 = true; saveSettings();
+  }
   if (!S.v011) { S.v011 = true; if (S.blurCats.includes('messages') && !S.blurCats.includes('instr')) S.blurCats.push('instr'); saveSettings(); }   // 0.1.1: instructions blur like message text
   if (!S.v38) { S.v38 = true; S.notifRange = 'term'; saveSettings(); }   // 0.0.38: no 25-notification cap by default
 }

@@ -118,7 +118,7 @@
         const pin = S.pins[w.key];
         if (!pin || !vis2.has(w.courseId) || (workCourse !== 'all' && w.courseId !== workCourse)) return;
         if (!((f.includes('notsub') && !w.complete) || (f.includes('submitted') && w.complete) || (f.includes('missing') && w.missing && !w.complete))) return;
-        const P = pin.mode === 'current' ? wkOf(new Date()) : pin.week;
+        const P = pinWeekOf(pin);
         if (groupKey(w) === P && list.includes(w)) return;   // already listed in that week: no second copy
         const copy = Object.assign({}, w, { pinWeek: P, pinned: true, origKey: w.key, key: w.key + '#pin' });
         let i = list.findIndex((x) => { const g = groupKey(x); return g === 'none' || dir * (g - P) > 0; });
@@ -129,6 +129,8 @@
     return list;
   }
   const ICON_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/></svg>';
+  // the week a pin points at, under the current "week starts on" day (a pin stores the start of its week when it was made; its midweek day keeps it in the same week if the start day changes)
+  const pinWeekOf = (pin) => (pin.mode === 'current' ? wkOf(new Date()) : wkOf(new Date(pin.week + 3 * 864e5)));
   let pinMenu = null;   // { key, x, y, custom }
   function termWeeks() {   // every week of the selected term (plus any week that has coursework), oldest first
     const t = terms().find((x) => x.id === String(S.termId)) || {};
@@ -141,17 +143,17 @@
   }
   function pinMenuHtml() {
     if (!pinMenu) return '';
-    const pin = S.pins[pinMenu.key], cur = wkOf(new Date());
-    const fixedOther = pin && pin.mode === 'fixed' && pin.week !== cur;
+    const pin = S.pins[pinMenu.key], cur = wkOf(new Date()), pw = pin && pin.mode === 'fixed' ? pinWeekOf(pin) : null;
+    const fixedOther = pw !== null && pw !== cur;
     const opt = (act, mode, label, sub, on) => `<button class="ccd-pinopt${on ? ' on' : ''}" data-act="${act}" data-mode="${mode}"><b>${on ? '✓ ' : ''}${label}</b><small>${sub}</small></button>`;
     const weeks = pinMenu.custom ? termWeeks().map((k) => {
-      const on = pin && pin.mode === 'fixed' && pin.week === k;
+      const on = pw === k;
       return `<button class="ccd-pinwk${on ? ' on' : ''}${k === cur ? ' cur' : ''}" data-act="pinweek" data-wk="${k}">${on ? '✓ ' : ''}${esc(weekText(k))}${k === cur ? ' <small>(this week)</small>' : ''}</button>`;
     }).join('') : '';
     return `<div class="ccd-pinmenu" style="left:${pinMenu.x}px;top:${pinMenu.y}px">
-      ${opt('pinset', 'fixed', 'Pin to this week only', `Shows in the week of ${esc(weekText(cur))} from now on`, pin && pin.mode === 'fixed' && pin.week === cur)}
+      ${opt('pinset', 'fixed', 'Pin to this week only', `Shows in the week of ${esc(weekText(cur))} from now on`, pw === cur)}
       ${opt('pinset', 'current', 'Always pin to the current week', `Follows you: this week is ${esc(weekText(cur))}`, pin && pin.mode === 'current')}
-      ${opt('pincustom', '', 'Pin to custom week…', fixedOther ? `Pinned to ${esc(weekText(pin.week))}` : 'Choose any week of the term', fixedOther)}
+      ${opt('pincustom', '', 'Pin to custom week…', fixedOther ? `Pinned to ${esc(weekText(pw))}` : 'Choose any week of the term', fixedOther)}
       ${pinMenu.custom ? `<div class="ccd-pinweeks">${weeks}</div>` : ''}
       ${pin ? '<button class="ccd-pinopt" data-act="pinclear"><b>Unpin</b></button>' : ''}</div>`;
   }
@@ -183,17 +185,20 @@
       const keys = [];   // week keys in list order (undated last)
       list.forEach((w) => { const k = String(groupKey(w)); if (!keys.includes(k)) keys.push(k); });
       const wpp = Math.max(1, Number(S.weeksPerPage) || 1);
-      pages = Math.max(1, Math.ceil(keys.length / wpp));
+      const slide = S.weekStep !== 'page';   // slide: each click moves one week (the next week comes in at the bottom)
+      const step = slide ? 1 : wpp;
+      pages = slide ? Math.max(1, keys.length - wpp + 1) : Math.max(1, Math.ceil(keys.length / wpp));
       if (wkInit) {   // open on the week that matches today (or the nearest upcoming one; at the end of a term, the latest dated week)
         const dated = keys.filter((k) => k !== 'none');   // wkInit stays armed until you page yourself, so an early render can't use it up
         const pick = wkInit === 'last' ? (dated.length ? dated[dated.length - 1] : keys[0]) : todayKey(keys);   // 'last': last dated week in the list's own order
-        page = Math.floor(keys.indexOf(pick) / wpp);
+        const i = keys.indexOf(pick);
+        page = slide ? (wkInit === 'last' ? i - wpp + 1 : i) : Math.floor(i / wpp);   // sliding: today's week at the top; the last dated week at the bottom
       }
       page = Math.max(0, Math.min(page, pages - 1));
-      const mine = new Set(keys.slice(page * wpp, page * wpp + wpp));
+      const at = page * step;
+      const mine = new Set(keys.slice(at, at + wpp));
       pageList = list.filter((w) => mine.has(String(groupKey(w))));
-      const first = keys[page * wpp], last = keys[Math.min(keys.length, page * wpp + wpp) - 1];
-      label = `${wpp === 1 ? 'Week' : 'Weeks'} ${page * wpp + 1}${wpp > 1 ? '–' + Math.min(keys.length, page * wpp + wpp) : ''} of ${keys.length} · ${pageList.length} item${pageList.length === 1 ? '' : 's'}`;
+      label = `${wpp === 1 ? 'Week' : 'Weeks'} ${at + 1}${wpp > 1 ? '–' + Math.min(keys.length, at + wpp) : ''} of ${keys.length} · ${pageList.length} item${pageList.length === 1 ? '' : 's'}`;
     } else {
       const per = Math.max(1, Number(S.perPage) || 25);
       pages = Math.max(1, Math.ceil(list.length / per));
@@ -216,7 +221,7 @@
     let prevWeek = null;
     const items = pageList.map((w) => {
       const wk = groupKey(w);
-      const sep = S.weekSep && dateSort() && wk !== prevWeek ? weekHdrHtml(wk) : '';
+      const sep = S.weekSepDash && dateSort() && wk !== prevWeek ? weekHdrHtml(wk) : '';
       prevWeek = wk;
       const c = courseById(w.courseId);
       const ld = listDate(w);

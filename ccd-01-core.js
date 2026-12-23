@@ -36,20 +36,24 @@
     v011: false,             // 0.1.1 migration done
     notifPreview: true,      // hover a notification: full message popup
     workPreview: true,       // hover a coursework item: details + instructions popup
-    showTeacher: false,      // teacher name(s) under the title on class cards
+    showTeacher: true,       // teacher name(s) under the title on class cards
     teacherHide: {},         // courseId -> { teacherId: true } teachers left off the card
     notifRange: 'term',      // latest | term
     sortBy: 'date_asc',
-    weekSep: false,
-    weekStart: 0,            // 0 = Sunday
+    weekSepDash: true,       // dashboard: a header line with the week's dates above each week (with copy-week)
+    weekSepMd: true,         // markdown copy: a heading for each week, other grouping inside it
+    weekStart: 1,            // 0 = Sunday, 1 = Monday
+    weekStep: 'one',         // paging by weeks: one = move one week per click | page = move a full page
+    gpaRound: 'normal',      // GPA shown to 3 decimals: normal | down | up
+    v021: false,             // 0.2.1 migration done
     showUndated: true,       // list assignments that have no due date (at the end)
     warnLate: true,          // flag assignments not due at 11:59 PM
     lateMode: 'prev_copy',   // prev_copy = copy as the day before | real = never move | prev_all = move on the dashboard too
     lateCutoff: '17:00',     // due times earlier than this count as "the day before"
     copyNote: false,         // add "(due <real date/time>)" to copied lines that were moved
-    dateFmt: 'iso',          // named preset (see DATE_FORMATS) or 'custom'
-    dateOrder: 'YMD',        // custom only: YMD | MDY | DMY
-    dateDelim: '-',          // custom only: - | . | / | (none)
+    dateFmt: 'us',           // named preset (see DATE_FORMATS) or 'custom'
+    dateOrder: 'MDY',        // custom only: YMD | MDY | DMY
+    dateDelim: '/',          // custom only: - | . | / | (none)
     dateYear: 'YYYY',        // YYYY | YY
     timeFmt: '12',           // 12 | 24
     weekdayFmt: 'long',      // long | short
@@ -57,7 +61,7 @@
     showMore: true,          // show the "More" hover menu with the remaining course pages
     theme: 'auto',
     blurOn: false,           // privacy blur master switch (header button)
-    blurCats: ['grades', 'gpa', 'credits', 'courses', 'assign', 'points', 'ntitle', 'people', 'messages', 'feedback', 'instr'],
+    blurCats: ['grades', 'gpa', 'people', 'feedback'],   // the rest can be added in Settings > Privacy blur
     blurMode: 'blur',        // blur | bars | filler
     mdFields: null,          // coursework markdown: ordered [{id,on}] (see MD_FIELDS)
     pins: {},                // assignment key -> { mode: 'fixed', week } | { mode: 'current' }
@@ -67,14 +71,14 @@
     mdGroup: 'follow',       // follow (dashboard week headers) | none | week | course | weekday | date
     mdHead: 'bold',          // bold | h2 | h3 | plain
     recDash: true,           // show the finish-by tag on the dashboard (recOn still feeds the markdown piece)
-    recOn: false,            // show a recommended completion date/time
+    recOn: true,             // show a recommended completion date/time
     recAmount: 1,
     recUnit: 'days',         // hours | days
     mdDueMode: 'differs',    // actual due date: 'always' | 'differs' (only when the copied date was moved)
-    typeToSearch: false,     // typing anywhere on the dashboard starts a search
+    typeToSearch: true,      // typing anywhere on the dashboard starts a search
     blurHover: 'off',        // off | filler (reveal the filler on hover) | real (swap in the real text on hover)
     blurPx: 8,
-    titleMode: 'nickname',   // nickname | original | both (nickname, original underneath) | original_both (original, nickname underneath)
+    titleMode: 'both',       // nickname | original | both (nickname, original underneath) | original_both (original, nickname underneath)
     courseImages: 'banner',  // banner | off - the course's Canvas image behind the card header
   };
 

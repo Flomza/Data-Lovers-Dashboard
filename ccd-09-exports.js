@@ -29,7 +29,7 @@
   function buildMarkdown(onlyWeek = null) {
     const list = filteredWork().filter((w) => onlyWeek === null || String(groupKey(w)) === String(onlyWeek));
     lastMdN = list.length;
-    const byWeek = !!(S.weekSep && dateSort());              // week delimiters on: weeks first, then the chosen grouping inside each week
+    const byWeek = !!(S.weekSepMd && dateSort());              // week delimiters on: weeks first, then the chosen grouping inside each week
     const inner = S.mdGroup === 'course' || S.mdGroup === 'weekday' || S.mdGroup === 'date' ? S.mdGroup : null;
     const top = byWeek ? 'week' : (S.mdGroup === 'week' || S.mdGroup === 'course' || S.mdGroup === 'weekday' || S.mdGroup === 'date' ? S.mdGroup : 'none');
     const label = (w, mode) => {

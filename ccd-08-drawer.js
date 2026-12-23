@@ -51,6 +51,7 @@
         <option value="final" ${S.scoreMode === 'final' ? 'selected' : ''}>Final (ungraded = 0)</option>
         <option value="both" ${S.scoreMode === 'both' ? 'selected' : ''}>Both at once</option></select></div>
       <div class="ccd-row"><label><input type="checkbox" data-set="roundBeforeLetter" ${S.roundBeforeLetter ? 'checked' : ''}> Round to whole % before assigning letter</label></div>
+      <div class="ccd-row"><label>GPA rounding (3 decimals)</label><select data-set="gpaRound">${[['normal', 'Round normally'], ['down', 'Round down'], ['up', 'Round up']].map(([v, l]) => `<option value="${v}" ${S.gpaRound === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Letter scale for</label><select data-scaletarget data-scalekey="${esc(scaleTarget)}">
         <option value="default" ${scaleTarget === 'default' ? 'selected' : ''}>Default (all courses)</option>
         ${tc.map((c) => `<option value="${c.id}" ${scaleTarget === c.id ? 'selected' : ''}>${esc(dn(c))}${S.courseScales[c.id] ? ' ✓ custom' : ''}</option>`).join('')}</select></div>
@@ -70,11 +71,14 @@
       <h3 id="ccd-s-work">Coursework list</h3>
       <div class="ccd-row"><label>Page by</label><select data-set="workPaging">${[['weeks', 'Weeks (one or more weeks per page)'], ['items', 'Number of items']].map(([v, l]) => `<option value="${v}" ${S.workPaging === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       ${num('weeksPerPage', 'Weeks per page (when paging by weeks)', 1)}
+      <div class="ccd-row"><label>Prev / Next moves</label><select data-set="weekStep">${[['one', 'One week at a time'], ['page', 'A full page at a time']].map(([v, l]) => `<option value="${v}" ${S.weekStep === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <small>With 2 or more weeks per page: "one week at a time" moves the bottom week to the top and brings in the next week below it. "A full page" replaces all the weeks at once.</small>
       ${num('perPage', 'Items per page (when paging by items, or sorted other than by date)', 1)}
       <div class="ccd-row"><label>Date window</label><select data-set="workRange">${[['auto', 'Automatic (whole term once it has ended)'], ['window', 'Window: days back and ahead'], ['all', 'Whole term']].map(([v, l]) => `<option value="${v}" ${S.workRange === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       ${num('daysAhead', 'Window: days ahead to show', 1)}
       ${num('daysBack', 'Window: days back (overdue) to show', 0)}
-      <div class="ccd-row"><label><input type="checkbox" data-set="weekSep" ${S.weekSep ? 'checked' : ''}> Separate weeks with a line (dashboard and markdown)</label></div>
+      <div class="ccd-row"><label><input type="checkbox" data-set="weekSepDash" ${S.weekSepDash ? 'checked' : ''}> Week headers on the dashboard</label></div>
+      <small>A line with the week's dates (and a button to copy that week) above each week's coursework. Shown when sorted by due date. The markdown copy has its own switch under Coursework markdown.</small>
       <div class="ccd-row"><label>Week starts on</label><select data-set="weekStart">${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((d, i) => `<option value="${i}" ${Number(S.weekStart) === i ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
       <small>Week headers (with the start - end dates) only show when sorted by due date.</small>
       <div class="ccd-row"><label><input type="checkbox" data-set="showUndated" ${S.showUndated ? 'checked' : ''}> Show assignments with no due date (at the end)</label></div>
@@ -82,8 +86,9 @@
 
       <h3 id="ccd-s-due">Due times</h3>
       <div class="ccd-row"><label><input type="checkbox" data-set="warnLate" ${S.warnLate ? 'checked' : ''}> Warn when something isn't due at 11:59 PM</label></div>
-      <div class="ccd-row"><label>Due earlier than the cutoff</label><select data-set="lateMode">
+      <div class="ccd-row ccd-row-stack"><label>Due earlier than the cutoff</label><select data-set="lateMode">
         ${[['prev_copy', 'Copy as the day before'], ['real', 'Always use the real date'], ['prev_all', 'Day before on the dashboard too']].map(([v, l]) => `<option value="${v}" ${S.lateMode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <small>For work due early in the day (before the cutoff below), which is easy to miss if you plan by date. "Copy as the day before": the dashboard shows the real date, but copied lists put it on the day before. "Always use the real date": nothing moves. "Day before on the dashboard too": it's listed on the day before everywhere. The real due time is always shown on the item.</small>
       <div class="ccd-row"><label><input type="checkbox" data-set="recOn" ${S.recOn ? 'checked' : ''}> Use recommended completion times (needed for the dashboard tag and the markdown piece)</label></div>
       <div class="ccd-row"><label><input type="checkbox" data-set="recDash" ${S.recDash !== false ? 'checked' : ''} ${S.recOn ? '' : 'disabled'}> Show the "finish by" tag on the dashboard (turn off to use it only in the markdown copy)</label></div>
       <div class="ccd-row"><label>Finish this long before it is due</label><span class="ccd-inl"><input type="number" min="0" step="1" data-set="recAmount" value="${S.recAmount}" ${S.recOn ? '' : 'disabled'}><select data-set="recUnit" ${S.recOn ? '' : 'disabled'}>${[['hours', 'hours'], ['days', 'days']].map(([v, l]) => `<option value="${v}" ${S.recUnit === v ? 'selected' : ''}>${l}</option>`).join('')}</select></span></div>
@@ -105,7 +110,9 @@
       ${S.mdFields.map((f, i) => `<div class="ccd-mdrow"><span class="ccd-mv"><button class="ccd-ico" data-act="mdup" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Move up" aria-label="Move up">▲</button><button class="ccd-ico" data-act="mddown" data-i="${i}" ${i === S.mdFields.length - 1 ? 'disabled' : ''} title="Move down" aria-label="Move down">▼</button></span><label><input type="checkbox" data-mdtog="${f.id}" ${f.on ? 'checked' : ''}> ${esc((MD_FIELDS.find((d) => d[0] === f.id) || [])[1] || f.id)}</label>${f.id === 'check' ? '' : `<select class="ccd-mdfmt" data-mdfmt="${f.id}" title="Markdown style for this piece">${[['', 'plain'], ['b', 'bold'], ['i', 'italic'], ['bi', 'bold italic'], ['c', 'code'], ['s', 'strikethrough']].map(([v, l]) => `<option value="${v}" ${(f.fmt || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`}</div>`).join('')}
       <div class="ccd-row"><label><input type="checkbox" data-set="mdBullet" ${S.mdBullet !== false ? 'checked' : ''}> Start each line with a bullet (- ) when the checkbox piece is off</label></div>
       <div class="ccd-row"><label><input type="checkbox" data-set="mdLink" ${S.mdLink !== false ? 'checked' : ''}> Make the title a link (off = plain text)</label></div>
-      <div class="ccd-row"><label>Group the export by</label><select data-set="mdGroup">${[['follow', 'Nothing extra (just the week headers, if turned on)'], ['none', 'Nothing (one plain list)'], ['week', 'Week'], ['course', 'Course'], ['weekday', 'Weekday'], ['date', 'Each day (Monday 2026-12-21)']].map(([v, l]) => `<option value="${v}" ${S.mdGroup === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="ccd-row"><label><input type="checkbox" data-set="weekSepMd" ${S.weekSepMd ? 'checked' : ''}> Week headings in the markdown copy</label></div>
+      <small>Puts each week's assignments under a heading with that week's dates (when sorted by due date). Any grouping chosen below happens inside each week.</small>
+      <div class="ccd-row"><label>Group the export by</label><select data-set="mdGroup">${[['follow', 'Nothing extra (only the week headings, if on)'], ['none', 'Nothing (one plain list)'], ['week', 'Week'], ['course', 'Course'], ['weekday', 'Weekday'], ['date', 'Each day (Monday 2026-12-21)']].map(([v, l]) => `<option value="${v}" ${S.mdGroup === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Group heading style</label><select data-set="mdHead">${[['bold', '**Bold line**'], ['h2', '## Heading 2'], ['h3', '### Heading 3'], ['plain', 'Plain line']].map(([v, l]) => `<option value="${v}" ${S.mdHead === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Between the pieces</label><select data-set="mdSep">${[[' - ', 'Dash  -'], [' | ', 'Bar  |'], [', ', 'Comma  ,'], [' · ', 'Dot  ·'], [' ', 'Space']].map(([v, l]) => `<option value="${esc(v)}" ${S.mdSep === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Actual due date and time</label><select data-set="mdDueMode">${[['differs', 'Only when the copied date was moved earlier'], ['always', 'Always']].map(([v, l]) => `<option value="${v}" ${S.mdDueMode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
