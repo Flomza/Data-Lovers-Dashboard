@@ -1,0 +1,16 @@
+# build output (store packages)
+dist/
+*.zip
+
+# OS and editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# exported settings backups (contain your credits, scales and pins)
+data-lovers-dashboard-settings-*.json
+
+# local backup of the private pre-0.2.0 history (never published)
+old-history/
