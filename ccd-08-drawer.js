@@ -9,61 +9,99 @@
   // ----- first-run setup: the settings panel, one topic at a time -----
   // sections: whole settings sections shown; keys: single settings (data-set) shown with their explanation line
   const WIZ = [
-    { title: 'Welcome to Data Lovers Dashboard', sections: [], keys: [], intro: true,
+    // sections: settings sections on the page. adv: settings that go under "Advanced settings for this page".
+    // skip: settings covered on another page. keys: single settings borrowed from other sections.
+    { title: 'Welcome to Data Lovers Dashboard', intro: true,
       text: `<p>This dashboard replaces your Canvas home page with your grades, GPA, coursework and notifications in one place.</p>
-        <p>This short setup goes through the settings that matter most, one topic at a time, and explains what each one does. Nothing is saved until you press <b>Finish</b>, and everything can be changed later in <b>Settings</b> (the button at the top right of the dashboard).</p>
+        <p>This setup goes through every setting, one topic at a time, and explains what each one does. The main choices are on each page, and the rest are under <b>Advanced settings for this page</b> at the bottom. Nothing is saved until you press <b>Finish</b>, and everything can be changed later in <b>Settings</b> (top right of the dashboard).</p>
         <p><b>Used the dashboard before?</b> Import the settings file you exported (Settings &gt; Backup). Every step fills in from it, and you can press Finish straight away.</p>` },
-    { title: 'Your classes and credits', sections: ['courses'], keys: [],
+    { title: 'Your classes and credits', sections: ['courses'], adv: ['[data-set="defaultCredits"]'],
       text: `<p><b>Term:</b> which term's classes the dashboard shows.</p>
         <p><b>Eye:</b> hides a class from the dashboard (for example chapel or an orientation course). Hidden classes still count toward GPA unless they have 0 credits.</p>
         <p><b>Credits:</b> how much each class counts in your GPA. Tick <b>No credit</b> for classes that don't count toward GPA.</p>
         <p><b>Arrows</b> change the order of the class cards. The <b>pencil</b> sets a nickname, which is saved in Canvas itself.</p>` },
-    { title: 'Grades and GPA', sections: ['grades'], keys: [],
+    { title: 'Grades and GPA', sections: ['grades'], adv: ['[data-set="roundBeforeLetter"]', '[data-set="gpaRound"]'],
       text: `<p><b>Score shown:</b> "Graded work only" is your current grade, counting only what has been graded (what Canvas shows by default). "Final" counts ungraded work as 0, like an end-of-term grade if nothing else were turned in.</p>
-        <p><b>Grading scale:</b> the percentage needed for each letter, and the grade points each letter is worth in your GPA. Choose a class in the scale menu to give it its own scale if its syllabus differs.</p>
-        <p><b>Rounding:</b> whether a percentage is rounded before picking the letter, and how the GPA is rounded to 3 decimals.</p>` },
-    { title: 'Class cards', sections: [], keys: ['titleMode', 'showTeacher'],
-      text: `<p><b>Course title:</b> what each class card is called. With a nickname, you can show the nickname with the official name underneath (or the other way round).</p>
-        <p><b>Teacher names</b> appear in small text under the title. For classes with more than one teacher, choose which ones under Term &amp; courses in Settings.</p>` },
-    { title: 'Dates and times', sections: ['dates'], keys: [],
-      text: `<p>How dates and times are written everywhere on the dashboard and in anything you copy or export: the order of day, month and year, the separator, 12- or 24-hour time, and how weekdays are written.</p>` },
-    { title: 'The coursework list', sections: ['work'], keys: [],
+        <p><b>Grading scale:</b> the percentage needed for each letter, and the grade points each letter is worth in your GPA. Choose a class in the scale menu to give it its own scale if its syllabus differs.</p>` },
+    { title: 'Class cards and appearance', sections: ['look', 'shortcuts'], skip: ['[data-set="typeToSearch"]'], adv: ['[data-set="courseImages"]', '[data-set="showMore"]', '[data-tab]'],
+      text: `<p><b>Course title:</b> what each class card is called. With a nickname, you can show the nickname with the official name underneath, or the other way round.</p>
+        <p><b>Teacher names</b> appear in small text under the title. For classes with more than one teacher, choose which ones in Settings &gt; Term &amp; courses.</p>
+        <p><b>Theme:</b> light, dark, or the same as your computer.</p>
+        <p>Advanced: the course picture behind each card's header, and which course pages get a shortcut button on the cards.</p>` },
+    { title: 'Dates and times', sections: ['dates'], adv: ['[data-set="dateYear"]', '[data-set="weekdayFmt"]'],
+      text: `<p>How dates and times are written everywhere on the dashboard and in anything you copy or export.</p>` },
+    { title: 'The coursework list', sections: ['work'], skip: ['[data-set="workPreview"]'],
+      adv: ['[data-set="perPage"]', '[data-set="workRange"]', '[data-set="daysAhead"]', '[data-set="daysBack"]', '[data-set="weekSepDash"]', '[data-set="showUndated"]'],
       text: `<p>Coursework is listed by due date, a week at a time, and opens on the current week.</p>
         <p><b>Prev / Next</b> move one week (with several weeks per page, the next week slides in at the bottom; you can switch to a full page at a time). <b>This week</b> jumps back to today's week, or to the next week that has work, or at the end of a term to the last one. The first and last buttons go to the start and to the last dated week. Assignments with no due date come after that, on their own page. You can also type a week number into the page box.</p>
-        <p>The chips above the list choose what is shown (not submitted, missing, submitted). Instead of weeks, you can page by a fixed number of items.</p>
-        <p><b>Pins:</b> the pin icon on an assignment shows a copy of it in another week, for example to plan an undated assignment. Pin it to this week, to whichever week is current, or to any week of the term. The original stays where it is, and copying a week includes its pinned assignments.</p>` },
-    { title: 'Due times', sections: ['due'], keys: [],
+        <p>The chips above the list choose what is shown (not submitted, missing, submitted).</p>
+        <p><b>Pins:</b> the pin icon on an assignment (also in search results) shows a copy of it in another week, for example to plan an undated assignment. Pin it to this week, to whichever week is current, or to any week of the term. The original stays where it is, and copying a week includes its pinned assignments.</p>
+        <p>Advanced: paging by a number of items instead of weeks, limiting the list to a window of days, week header lines, and assignments with no due date.</p>` },
+    { title: 'Due times', sections: ['due'], adv: ['[data-set="recDash"]'],
       text: `<p>Most work is due at 11:59 PM, so a deadline at 8:00 AM is easy to miss. <b>The warning</b> marks anything due at another time.</p>
         <p><b>The cutoff</b> handles work due early in the day: it can be listed on the day before, so it lands where you actually need to do it.</p>
         <p><b>Finish-by reminders</b> set a target before each deadline (for example 1 day early). They show on the dashboard and can be added to copied lists.</p>` },
-    { title: 'Hover previews', sections: [], keys: ['notifPreview', 'workPreview'],
+    { title: 'Notifications', sections: ['notifs'], skip: ['[data-set="notifPreview"]'], adv: ['[data-set="notifCount"]'],
+      text: `<p>Announcements, grade feedback and inbox messages are shown together, newest first, a page at a time. The chips above the list choose which kinds to show.</p>
+        <p><b>Window:</b> everything from this term, or only the latest few. Feedback shows your score, how much the assignment was worth and how it moved your course grade.</p>` },
+    { title: 'Hover previews', keys: ['notifPreview', 'workPreview'],
       text: `<p>Hold the mouse over a notification to read the whole message, or over an assignment to see its details and instructions, without leaving the dashboard.</p>` },
-    { title: 'Search', sections: [], keys: ['typeToSearch'],
-      text: `<p>The search box at the top finds classes, course pages, assignments and notifications. Use the arrow keys and Enter to open a result, and Esc to jump to the search box from anywhere on the dashboard.</p>
+    { title: 'Search', keys: ['typeToSearch'],
+      text: `<p>The search box at the top finds classes, course pages, assignments and notifications. Use the arrow keys and Enter to open a result, and Esc to jump to the search box from anywhere on the dashboard. On an assignment, press <b>→</b> then Enter to pin it.</p>
         <p><b>From any tab:</b> type <b>cc</b> and a space in the browser's address bar, then your words. Enter opens the best match. Open the dashboard once first so it knows your classes.</p>` },
-    { title: 'Copying and exporting', sections: [], keys: ['weekSepMd'],
-      text: `<p>The copy button in the Coursework header copies the list as markdown, ready to paste into notes or a to-do app; each week and each assignment also has its own copy button. The download button saves the list as a CSV file for Excel or Google Sheets.</p>
-        <p>Exports follow the filters and sort you have chosen. What each copied line contains (checkbox, link, course, dates, points and more) can be changed in Settings &gt; Coursework markdown.</p>` },
-    { title: 'Privacy blur', sections: ['privacy'], keys: [],
-      text: `<p>The <b>Blur</b> button at the top hides private things on the dashboard, for screen sharing or working in public. Choose what it hides and how. With hover-to-reveal turned on, holding the mouse over something shows it.</p>
-        <p>You're all set. Press <b>Finish</b> to save; you can run this setup again from Settings &gt; Backup.</p>` },
+    { title: 'Copying and exporting', sections: ['md'], adv: ['[data-set="weekSepMd"]', '[data-set="mdGroup"]', '[data-set="mdHead"]', '[data-set="mdDueMode"]'],
+      text: `<p>The copy button in the Coursework header copies the list as markdown, ready to paste into notes or a to-do app such as Obsidian, Notion or GitHub. Each week and each assignment also has its own copy button. The download button saves the list as a CSV file for Excel or Google Sheets. Copies follow the filters and sort you have chosen.</p>
+        <p><b>Choose exactly what each copied line contains:</b> tick the pieces you want, put them in order with the arrows, and give any piece a style (bold, italic, code and so on). The preview underneath shows real lines from your coursework.</p>
+        <ul class="ccd-wiz-list">
+          <li><b>Checkbox</b>: <code>- [ ]</code> for open work, <code>- [x]</code> for submitted, so the list works as a to-do list.</li>
+          <li><b>Title</b>: the assignment name, as a link back to Canvas (or plain text).</li>
+          <li><b>Course</b>: the class name, as shown on your cards.</li>
+          <li><b>Date</b>, <b>Weekday</b>, <b>Due time</b>: when it's due. For work due before the cutoff, the date can be the day before (see Due times).</li>
+          <li><b>Actual due date and time</b>: the real deadline, useful when the date was moved to the day before.</li>
+          <li><b>Recommended completion</b>: the finish-by time.</li>
+          <li><b>Status</b>: submitted, missing or not submitted.</li>
+          <li><b>Points possible</b>, <b>% of course grade</b>, <b>Score earned</b>: how much it's worth and what you got.</li>
+          <li><b>Plain link address</b>: the Canvas address on its own, for apps that don't read markdown links.</li>
+        </ul>
+        <p>Advanced: week headings, grouping by course, weekday or date, heading style, and when the actual due date is added.</p>` },
+    { title: 'Privacy blur', sections: ['privacy'], adv: ['[data-set="blurMode"]', '[data-set="blurPx"]'],
+      text: `<p>The <b>Blur</b> button at the top hides private things on the dashboard, for screen sharing or working in public. Choose what it hides. With hover-to-reveal on, holding the mouse over something shows it.</p>
+        <p>You're all set. Press <b>Finish</b> to save. You can export your settings or run this setup again from Settings &gt; Backup.</p>` },
   ];
+  const wizAdvOpen = {};   // step -> advanced box left open
   let wizStep = null;   // index into WIZ while the setup is showing, otherwise null
-  function wizFilter(aside) {   // hide everything in the panel that isn't part of the current step
-    const st = WIZ[wizStep];
+  function wizFilter(aside) {   // show this step's settings; the rest of its sections go in "Advanced settings for this page"
+    const st = WIZ[wizStep], secs = st.sections || [];
     aside.classList.add('ccd-wiz');
-    const sel = st.keys.map((k) => `[data-set="${k}"]`).join(',');
-    let whole = false, lastKept = false;
+    const sel = (list) => (list || []).join(',');
+    const has = (el, s) => !!s && (el.matches(s) || !!el.querySelector(s));
+    const keySel = sel((st.keys || []).map((k) => `[data-set="${k}"]`)), advSel = sel(st.adv), skipSel = sel(st.skip);
+    const adv = [];
+    let inStep = false, prev = 'hide';
     [...aside.children].forEach((el) => {
       if (el.classList.contains('ccd-drawer-top') || el.classList.contains('ccd-foot')) return;
-      if (el.tagName === 'H3') { whole = st.sections.includes((el.id || '').replace('ccd-s-', '')); el.classList.add('ccd-wiz-hide'); lastKept = false; return; }
-      let keep = whole;
-      if (!keep && sel && (el.matches(sel) || el.querySelector(sel))) keep = true;
-      else if (!keep && el.tagName === 'SMALL' && lastKept) keep = true;   // the explanation under a shown setting
-      el.classList.toggle('ccd-wiz-hide', !keep);
-      lastKept = keep && !whole;
+      if (el.tagName === 'H3') { inStep = secs.includes((el.id || '').replace('ccd-s-', '')); el.classList.add('ccd-wiz-hide'); prev = 'hide'; return; }
+      let where;
+      if (el.dataset.wiz === 'keep') where = inStep ? 'main' : 'hide';
+      else if (el.dataset.wiz === 'adv') where = inStep ? 'adv' : 'hide';
+      else if (el.tagName === 'SMALL') where = prev;   // an explanation goes with the setting above it
+      else if (inStep) where = has(el, skipSel) ? 'hide' : has(el, advSel) ? 'adv' : 'main';
+      else where = has(el, keySel) ? 'main' : 'hide';
+      prev = where;
+      el.classList.toggle('ccd-wiz-hide', where === 'hide');
+      if (where === 'adv') adv.push(el);
     });
+    if (adv.length) {
+      const box = document.createElement('details');
+      box.className = 'ccd-wiz-adv';
+      box.open = !!wizAdvOpen[wizStep];
+      box.innerHTML = '<summary>Advanced settings for this page</summary>';
+      adv.forEach((el) => box.appendChild(el));
+      box.addEventListener('toggle', () => { wizAdvOpen[wizStep] = box.open; });
+      aside.insertBefore(box, aside.querySelector('.ccd-foot'));
+    }
   }
+
 
   function renderDrawer() {
     if (!drawerOpen) return '';
@@ -169,7 +207,7 @@
          ['timeFmt', 'Clock', [['12', '12-hour (4:05 PM)'], ['24', '24-hour (16:05)']]],
          ['weekdayFmt', 'Weekday', [['long', 'Full (Tuesday)'], ['short', 'Short (Tue)']]]]
         .map(([k, l, opts]) => `<div class="ccd-row"><label>${l}</label><select data-set="${k}">${opts.map(([v, t]) => `<option value="${v}" ${S[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>`).join('')}
-      <small>Preview: ${esc(`${fmtDate(new Date(2026, 11, 1, 16, 5))} ${weekday(new Date(2026, 11, 1))} ${fmtTime(new Date(2026, 11, 1, 16, 5))}`)}. Applies to coursework and notifications, on the dashboard and when copying.</small>
+      <small data-wiz="keep">Preview: ${esc(`${fmtDate(new Date(2026, 11, 1, 16, 5))} ${weekday(new Date(2026, 11, 1))} ${fmtTime(new Date(2026, 11, 1, 16, 5))}`)}. Applies to coursework and notifications, on the dashboard and when copying.</small>
 
       <h3 id="ccd-s-md">Coursework markdown (copy / download)</h3>
       <div class="ccd-row"><label data-setlabel="mdFields">Pieces of each line, in order</label></div>
@@ -182,9 +220,10 @@
       <div class="ccd-row"><label>Group heading style</label><select data-set="mdHead">${[['bold', '**Bold line**'], ['h2', '## Heading 2'], ['h3', '### Heading 3'], ['plain', 'Plain line']].map(([v, l]) => `<option value="${v}" ${S.mdHead === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Between the pieces</label><select data-set="mdSep">${[[' - ', 'Dash  -'], [' | ', 'Bar  |'], [', ', 'Comma  ,'], [' · ', 'Dot  ·'], [' ', 'Space']].map(([v, l]) => `<option value="${esc(v)}" ${S.mdSep === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Actual due date and time</label><select data-set="mdDueMode">${[['differs', 'Only when the copied date was moved earlier'], ['always', 'Always']].map(([v, l]) => `<option value="${v}" ${S.mdDueMode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      <small>Preview: <code>${esc((() => { const w = (workAll || []).find((x) => x.date) || workAll[0]; return w ? workLine(w) : '(no coursework loaded)'; })())}</code></small>
-      <small>With week separators turned on (Coursework section), the export is split by week first and the choice above groups inside each week; days or courses with no work that week are left out.</small>
-      <small>The "Actual due date and time" piece only appears when the "Date" piece is the day before; turn off "Date" and on "Actual due date" to show only real dates (set the mode to Always).</small>
+      <small data-wiz="keep">Preview of copied lines (your coursework, with these settings):</small>
+      <pre class="ccd-mdprev" data-wiz="keep">${esc((() => { const ws = (workAll || []).filter((x) => x.date).slice(0, 3); return ws.length ? ws.map((w) => workLine(w)).join('\n') : '(no coursework loaded yet)'; })())}</pre>
+      <small data-wiz="adv">With week headings turned on (above), the export is split by week first and the choice above groups inside each week; days or courses with no work that week are left out.</small>
+      <small data-wiz="adv">The "Actual due date and time" piece only appears when the "Date" piece is the day before; turn off "Date" and on "Actual due date" to show only real dates (set the mode to Always).</small>
 
       <h3 id="ccd-s-notifs">Notifications</h3>
       ${num('notifPerPage', 'Notifications per page', 1)}

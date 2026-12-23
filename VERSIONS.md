@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 0.2.3
+- **Pin from search:** assignment results have a pin button. Keyboard: highlight an assignment, press → to reach its pin, Enter to open the choices, then ↑ ↓ and Enter to pick "This week only", "Always the current week", a custom week, or Unpin. ← or Esc steps back. The mouse works too, and the search stays open with your words.
+- **Setup covers every setting:** 12 steps. Each page shows its main settings up front, with the rest under a collapsible "Advanced settings for this page" (its open state is kept while you change things). New steps: Notifications, and Class cards and appearance (theme, course pictures, shortcut buttons).
+- **Copying and exporting:** the setup step now lets you choose exactly what each copied line contains (pieces, order, style, bullets, links, separator), with an explanation of every piece. "Week headings in the markdown copy" and the grouping options are under Advanced.
+- **Copy preview:** shows 3 real lines from your coursework instead of 1, in the setup and in Settings > Coursework markdown.
+
 ## 0.2.2
 - **First-run setup:** the first time the dashboard opens after installing, the settings panel walks through 11 short steps, each explaining what its settings do:
   1. Welcome, with "Import a settings file" for anyone who used the dashboard before

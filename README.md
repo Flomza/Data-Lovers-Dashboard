@@ -19,7 +19,7 @@ Not affiliated with, endorsed by or sponsored by Instructure, Inc. "Canvas" is a
 ## Privacy
 The extension has no servers, analytics or third-party services. Everything it shows comes from your own Canvas site using your existing sign-in, and everything it keeps (settings and a saved copy of your last dashboard, for a fast start) stays in your browser's local extension storage. The only thing it ever writes to Canvas is a course nickname, when you change one yourself. See `PRIVACY.md` for the full privacy policy.
 
-The first time the dashboard opens, a short setup walks through the most important settings (credits, grading scale, titles, dates, coursework paging, due times and privacy blur). It can be run again from Settings > Backup.
+The first time the dashboard opens, a short setup walks through every setting, one topic at a time, with the main choices up front and the rest under "Advanced settings". It can be run again from Settings > Backup.
 
 ## Install from source
 **Chrome / Edge:** open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick this folder.

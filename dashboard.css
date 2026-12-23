@@ -530,3 +530,28 @@ input.ccd-bar-input, .bl-mode-bars [data-bl][type="number"] { color:transparent 
 .ccd-wiz-dots span.on { background:var(--accent); }
 .ccd-crw { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
 .ccd-zero { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; color:var(--muted); white-space:nowrap; }
+
+/* ---- v0.2.3: pin from the search results ---- */
+.ccd-srline { display:flex; align-items:stretch; }
+#ccd-root .ccd-srline > a.ccd-srrow { flex:1 1 auto; min-width:0; }
+#ccd-root .ccd-srpin { flex:0 0 auto; width:34px; border:0; border-radius:0; background:transparent; color:var(--muted); padding:0; display:flex; align-items:center; justify-content:center; }
+#ccd-root .ccd-srpin:hover, #ccd-root .ccd-srpin.on { color:var(--accent); }
+#ccd-root .ccd-srpin.kbd { background:var(--accent); color:#fff; }
+#ccd-root a.ccd-srrow.active.pinfocus { background:color-mix(in srgb, var(--accent) 25%, transparent); color:var(--text); }
+#ccd-root a.ccd-srrow.active.pinfocus small { color:var(--muted); }
+.ccd-srmenu { display:flex; flex-direction:column; gap:1px; margin:2px 8px 6px 24px; padding:4px; border:1px solid var(--line); border-radius:8px; background:var(--bg); }
+#ccd-root .ccd-sropt { display:flex; flex-direction:column; align-items:flex-start; text-align:left; gap:1px; border:0; border-radius:6px; background:transparent; padding:5px 8px; font-size:12.5px; }
+#ccd-root .ccd-sropt.wk { padding-left:20px; font-size:12px; }
+#ccd-root .ccd-sropt small { color:var(--muted); font-size:11px; }
+#ccd-root .ccd-sropt.on { color:var(--accent); }
+#ccd-root .ccd-sropt.active { background:var(--accent); color:#fff; }
+#ccd-root .ccd-sropt.active small { color:rgba(255,255,255,.85); }
+
+/* ---- v0.2.3: setup covers every setting; advanced settings fold away; multi-line copy preview ---- */
+.ccd-wiz-adv { margin:14px 0 6px; border:1px solid var(--line); border-radius:8px; padding:0 12px; }
+.ccd-wiz-adv > summary { cursor:pointer; padding:9px 0; font-weight:600; font-size:13px; color:var(--accent); }
+.ccd-wiz-adv[open] { padding-bottom:8px; }
+.ccd-wiz-text ul.ccd-wiz-list { margin:0 0 7px; padding-left:18px; }
+.ccd-wiz-text ul.ccd-wiz-list li { margin:2px 0; }
+.ccd-wiz-text code { font-size:12px; }
+.ccd-mdprev { margin:4px 0 8px; padding:8px 10px; background:var(--bg); border:1px solid var(--line); border-radius:6px; font-size:11.5px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }

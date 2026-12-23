@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Data Lovers Dashboard",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "An unofficial, faster and data-rich Canvas dashboard: GPA, grade impact, a weekly coursework planner, notifications and exports.",
   "icons": {
     "16": "icons/icon16.png",
