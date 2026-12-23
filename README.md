@@ -1,6 +1,6 @@
 # Data Lovers Dashboard
 
-_This README is written by AI until I have time to rewrite it myself._
+_This README is written by AI until I have time to rewrite it myself. The whole extension, including the privacy policy, is AI generated. The privacy policy was read over and corrected._
 
 An unofficial browser extension that replaces the Canvas LMS home page (`https://<school>.instructure.com/`) with a faster, data-rich dashboard: grades and GPA, how each grade moved your course grade, a week-by-week coursework planner, announcements, feedback and inbox in one place, plus markdown and CSV exports.
 
@@ -11,13 +11,13 @@ Not affiliated with, endorsed by or sponsored by Instructure, Inc. "Canvas" is a
 - **GPA:** term and all-time GPA with editable credits.
 - **Coursework planner:** week-by-week list that opens on the current week, filters (not submitted, missing, submitted), sorting, warnings for unusual due times, optional "finish by" times, pins (this week, always the current week, or any week of the term), and hover previews with the assignment's details and instructions.
 - **Notifications:** announcements, grade feedback (score, weight, grade impact, regrades) and inbox messages together, with paging and hover previews.
-- **Exports:** customisable markdown, CSV for Excel or Sheets, and a settings backup you can restore.
+- **Exports:** customizable markdown, CSV for Excel or Sheets, and a settings backup you can restore.
 - **Search:** one box for classes, course pages, assignments and notifications. In the browser's address bar, type `cc`, a space, then your words.
 - **Privacy mode:** blur or replace grades, names, messages and more for screen sharing, with hover to reveal.
 - **Runs only on the dashboard page.** It never runs on quizzes or course pages. The classic Canvas dashboard is always at `/?classic=1`.
 
 ## Privacy
-The extension has no servers, analytics or third-party services. Everything it shows comes from your own Canvas site using your existing sign-in, and everything it keeps (settings and a saved copy of your last dashboard, for a fast start) stays in your browser's local extension storage. The only thing it ever writes to Canvas is a course nickname, when you change one yourself.
+The extension has no servers, analytics or third-party services. Everything it shows comes from your own Canvas site using your existing sign-in, and everything it keeps (settings and a saved copy of your last dashboard, for a fast start) stays in your browser's local extension storage. The only thing it ever writes to Canvas is a course nickname, when you change one yourself. See `PRIVACY.md` for the full privacy policy.
 
 ## Install from source
 **Chrome / Edge:** open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick this folder.
