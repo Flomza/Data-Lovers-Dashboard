@@ -28,20 +28,17 @@
         <p><b>Teacher names</b> appear in small text under the title. For classes with more than one teacher, choose which ones in Settings &gt; Term &amp; courses.</p>
         <p><b>Theme:</b> light, dark, or the same as your computer.</p>
         <p>Advanced: the course picture behind each card's header, and which course pages get a shortcut button on the cards.</p>` },
-    { title: 'Dates and times', sections: ['dates'], adv: ['[data-set="dateYear"]', '[data-set="weekdayFmt"]'],
+    { title: 'Dates and times', sections: ['dates'],
       text: `<p>How dates and times are written everywhere on the dashboard and in anything you copy or export.</p>` },
     { title: 'The coursework list', sections: ['work'], skip: ['[data-set="workPreview"]'],
       adv: ['[data-set="perPage"]', '[data-set="workRange"]', '[data-set="daysAhead"]', '[data-set="daysBack"]', '[data-set="weekSepDash"]', '[data-set="showUndated"]'],
-      text: `<p>Coursework is listed by due date, a week at a time, and opens on the current week.</p>
-        <p><b>Prev / Next</b> move one week (with several weeks per page, the next week slides in at the bottom; you can switch to a full page at a time). <b>This week</b> jumps back to today's week, or to the next week that has work, or at the end of a term to the last one. The first and last buttons go to the start and to the last dated week. Assignments with no due date come after that, on their own page. You can also type a week number into the page box.</p>
-        <p>The chips above the list choose what is shown (not submitted, missing, submitted).</p>
-        <p><b>Pins:</b> the pin icon on an assignment (also in search results) shows a copy of it in another week, for example to plan an undated assignment. Pin it to this week, to whichever week is current, or to any week of the term. The original stays where it is, and copying a week includes its pinned assignments.</p>
-        <p>Advanced: paging by a number of items instead of weeks, limiting the list to a window of days, week header lines, and assignments with no due date.</p>` },
-    { title: 'Due times', sections: ['due'], adv: ['[data-set="recDash"]'],
-      text: `<p>Most work is due at 11:59 PM, so a deadline at 8:00 AM is easy to miss. <b>The warning</b> marks anything due at another time.</p>
-        <p><b>The cutoff</b> handles work due early in the day: it can be listed on the day before, so it lands where you actually need to do it.</p>
-        <p><b>Finish-by reminders</b> set a target before each deadline (for example 1 day early). They show on the dashboard and can be added to copied lists.</p>` },
-    { title: 'Notifications', sections: ['notifs'], skip: ['[data-set="notifPreview"]'], adv: ['[data-set="notifCount"]'],
+      text: `<p>Your coursework is listed by due date, one week at a time, starting with this week.</p>
+        <ul class="ccd-wiz-list"><li><b>Prev / Next</b> move a week.</li><li><b>This week</b> jumps back to today's week.</li><li>The <b>pin</b> on an assignment also shows it in another week you choose.</li></ul>` },
+    { title: 'Due times', sections: ['due'], adv: ['[data-set="recOn"]', '[data-set="recDash"]', '[data-set="recAmount"]'],
+      text: `<p>Most work is due at 11:59 PM, so a deadline like 8:00 AM is easy to miss.</p>
+        <ul class="ccd-wiz-list"><li><b>The warning</b> marks anything due at another time.</li><li><b>Due earlier than the cutoff</b> chooses what happens to work due early in the day, such as listing it on the day before.</li><li><b>The cutoff</b> is the time of day that counts as "early".</li></ul>
+        <p>Advanced: finish-by reminders, a target time before each deadline.</p>` },
+    { title: 'Notifications', sections: ['notifs'], skip: ['[data-set="notifPreview"]'],
       text: `<p>Announcements, grade feedback and inbox messages are shown together, newest first, a page at a time. The chips above the list choose which kinds to show.</p>
         <p><b>Window:</b> everything from this term, or only the latest few. Feedback shows your score, how much the assignment was worth and how it moved your course grade.</p>` },
     { title: 'Hover previews', keys: ['notifPreview', 'workPreview'],
@@ -49,26 +46,29 @@
     { title: 'Search', keys: ['typeToSearch'],
       text: `<p>The search box at the top finds classes, course pages, assignments and notifications. Use the arrow keys and Enter to open a result, and Esc to jump to the search box from anywhere on the dashboard. On an assignment, press <b>→</b> then Enter to pin it.</p>
         <p><b>From any tab:</b> type <b>cc</b> and a space in the browser's address bar, then your words. Enter opens the best match. Open the dashboard once first so it knows your classes.</p>` },
-    { title: 'Copying and exporting', sections: ['md'], adv: ['[data-set="weekSepMd"]', '[data-set="mdGroup"]', '[data-set="mdHead"]', '[data-set="mdDueMode"]'],
-      text: `<p>The copy button in the Coursework header copies the list as markdown, ready to paste into notes or a to-do app such as Obsidian, Notion or GitHub. Each week and each assignment also has its own copy button. The download button saves the list as a CSV file for Excel or Google Sheets. Copies follow the filters and sort you have chosen.</p>
-        <p><b>Choose exactly what each copied line contains:</b> tick the pieces you want, put them in order with the arrows, and give any piece a style (bold, italic, code and so on). The preview underneath shows real lines from your coursework.</p>
-        <ul class="ccd-wiz-list">
-          <li><b>Checkbox</b>: <code>- [ ]</code> for open work, <code>- [x]</code> for submitted, so the list works as a to-do list.</li>
-          <li><b>Title</b>: the assignment name, as a link back to Canvas (or plain text).</li>
-          <li><b>Course</b>: the class name, as shown on your cards.</li>
-          <li><b>Date</b>, <b>Weekday</b>, <b>Due time</b>: when it's due. For work due before the cutoff, the date can be the day before (see Due times).</li>
-          <li><b>Actual due date and time</b>: the real deadline, useful when the date was moved to the day before.</li>
-          <li><b>Recommended completion</b>: the finish-by time.</li>
-          <li><b>Status</b>: submitted, missing or not submitted.</li>
-          <li><b>Points possible</b>, <b>% of course grade</b>, <b>Score earned</b>: how much it's worth and what you got.</li>
-          <li><b>Plain link address</b>: the Canvas address on its own, for apps that don't read markdown links.</li>
-        </ul>
-        <p>Advanced: week headings, grouping by course, weekday or date, heading style, and when the actual due date is added.</p>` },
+    { title: 'Copying and exporting', sections: ['md'], adv: ['[data-setlabel="mdFields"]', '.ccd-mdrow', '[data-set="mdBullet"]', '[data-set="mdLink"]', '[data-set="mdSep"]'],
+      text: `<p>The copy button in the Coursework header copies your list as markdown, for notes or to-do apps; each week and each assignment has its own copy button too. The download button saves a CSV for Excel or Google Sheets. Copies follow your filters and sort.</p>
+        <p>Below: how the copied list is organised. Advanced: exactly what each line contains, with every piece explained.</p>` },
     { title: 'Privacy blur', sections: ['privacy'], adv: ['[data-set="blurMode"]', '[data-set="blurPx"]'],
       text: `<p>The <b>Blur</b> button at the top hides private things on the dashboard, for screen sharing or working in public. Choose what it hides. With hover-to-reveal on, holding the mouse over something shows it.</p>
         <p>You're all set. Press <b>Finish</b> to save. You can export your settings or run this setup again from Settings &gt; Backup.</p>` },
   ];
-  const wizAdvOpen = {};   // step -> advanced box left open
+  const wizAdvOpen = {};
+  const MD_DESC = {   // what each piece of a copied line is
+    check: '- [ ] for open work, - [x] for submitted, so the list works as a to-do list',
+    title: 'The assignment name, as a link back to Canvas (or plain text)',
+    course: 'The class name, as shown on your cards',
+    date: 'When it is due; work due before the cutoff can show the day before',
+    weekday: 'The day of the week it is due',
+    time: 'The time it is due',
+    due: 'The real deadline, useful when the date was moved to the day before',
+    rec: 'Your finish-by time (Due times > finish-by reminders)',
+    status: 'Submitted, missing or not submitted',
+    points: 'How many points it is worth',
+    weight: 'How much of your course grade it is worth',
+    score: 'What you got, once graded',
+    url: 'The Canvas address on its own, for apps that do not read markdown links',
+  };   // step -> advanced box left open
   let wizStep = null;   // index into WIZ while the setup is showing, otherwise null
   function wizFilter(aside) {   // show this step's settings; the rest of its sections go in "Advanced settings for this page"
     const st = WIZ[wizStep], secs = st.sections || [];
@@ -79,7 +79,7 @@
     const adv = [];
     let inStep = false, prev = 'hide';
     [...aside.children].forEach((el) => {
-      if (el.classList.contains('ccd-drawer-top') || el.classList.contains('ccd-foot')) return;
+      if (el.classList.contains('ccd-drawer-top') || el.classList.contains('ccd-foot') || el.classList.contains('ccd-wiz-intro')) return;
       if (el.tagName === 'H3') { inStep = secs.includes((el.id || '').replace('ccd-s-', '')); el.classList.add('ccd-wiz-hide'); prev = 'hide'; return; }
       let where;
       if (el.dataset.wiz === 'keep') where = inStep ? 'main' : 'hide';
@@ -117,9 +117,10 @@
     <aside class="ccd-drawer">
       ${wizStep !== null ? `<div class="ccd-drawer-top ccd-wiz-head">
         <small>Setup · step ${wizStep + 1} of ${WIZ.length}</small>
-        <div class="ccd-wiz-dots">${WIZ.map((_, i) => `<span class="${i === wizStep ? 'on' : i < wizStep ? 'done' : ''}"></span>`).join('')}</div>
+        <div class="ccd-wiz-dots">${WIZ.map((st, i) => `<button class="${i === wizStep ? 'on' : i < wizStep ? 'done' : ''}" data-act="wizgo" data-i="${i}" title="${i + 1}. ${esc(st.title)}" aria-label="Step ${i + 1}: ${esc(st.title)}"></button>`).join('')}</div>
         <h2>${WIZ[wizStep].title}</h2>
-        <div class="ccd-wiz-text">${WIZ[wizStep].text}</div>
+      </div>
+      <div class="ccd-wiz-intro"><div class="ccd-wiz-text">${WIZ[wizStep].text}</div>
         ${WIZ[wizStep].intro ? '<div class="ccd-row"><button data-act="importset">Import a settings file…</button></div>' : ''}
       </div>` : `<div class="ccd-drawer-top">
         <div class="ccd-row"><h2>Dashboard settings</h2><button data-act="closedrawer">Close</button></div>
@@ -173,7 +174,7 @@
           ${scaleTarget === 'default' ? '<button data-act="resetscale">Reset default</button>' : '<button data-act="removescale">Use default instead</button>'}</div>` : ''}
 
       <h3 id="ccd-s-work">Coursework list</h3>
-      <div class="ccd-row"><label>Page by</label><select data-set="workPaging">${[['weeks', 'Weeks (one or more weeks per page)'], ['items', 'Number of items']].map(([v, l]) => `<option value="${v}" ${S.workPaging === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+      <div class="ccd-row"><label>Page by</label><select data-set="workPaging">${[['weeks', 'Weeks'], ['items', 'Number of items']].map(([v, l]) => `<option value="${v}" ${S.workPaging === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       ${num('weeksPerPage', 'Weeks per page (when paging by weeks)', 1)}
       <div class="ccd-row"><label>Prev / Next moves</label><select data-set="weekStep">${[['one', 'One week at a time'], ['page', 'A full page at a time']].map(([v, l]) => `<option value="${v}" ${S.weekStep === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <small>With 2 or more weeks per page: "one week at a time" moves the bottom week to the top and brings in the next week below it. "A full page" replaces all the weeks at once.</small>
@@ -211,7 +212,7 @@
 
       <h3 id="ccd-s-md">Coursework markdown (copy / download)</h3>
       <div class="ccd-row"><label data-setlabel="mdFields">Pieces of each line, in order</label></div>
-      ${S.mdFields.map((f, i) => `<div class="ccd-mdrow"><span class="ccd-mv"><button class="ccd-ico" data-act="mdup" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Move up" aria-label="Move up">▲</button><button class="ccd-ico" data-act="mddown" data-i="${i}" ${i === S.mdFields.length - 1 ? 'disabled' : ''} title="Move down" aria-label="Move down">▼</button></span><label><input type="checkbox" data-mdtog="${f.id}" ${f.on ? 'checked' : ''}> ${esc((MD_FIELDS.find((d) => d[0] === f.id) || [])[1] || f.id)}</label>${f.id === 'check' ? '' : `<select class="ccd-mdfmt" data-mdfmt="${f.id}" title="Markdown style for this piece">${[['', 'plain'], ['b', 'bold'], ['i', 'italic'], ['bi', 'bold italic'], ['c', 'code'], ['s', 'strikethrough']].map(([v, l]) => `<option value="${v}" ${(f.fmt || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`}</div>`).join('')}
+      ${S.mdFields.map((f, i) => `<div class="ccd-mdrow"><span class="ccd-mv"><button class="ccd-ico" data-act="mdup" data-i="${i}" ${i === 0 ? 'disabled' : ''} title="Move up" aria-label="Move up">▲</button><button class="ccd-ico" data-act="mddown" data-i="${i}" ${i === S.mdFields.length - 1 ? 'disabled' : ''} title="Move down" aria-label="Move down">▼</button></span><label><input type="checkbox" data-mdtog="${f.id}" ${f.on ? 'checked' : ''}> <span class="ccd-mdname">${esc((MD_FIELDS.find((d) => d[0] === f.id) || [])[1] || f.id)}${MD_DESC[f.id] ? `<small>${esc(MD_DESC[f.id])}</small>` : ''}</span></label>${f.id === 'check' ? '' : `<select class="ccd-mdfmt" data-mdfmt="${f.id}" title="Markdown style for this piece">${[['', 'plain'], ['b', 'bold'], ['i', 'italic'], ['bi', 'bold italic'], ['c', 'code'], ['s', 'strikethrough']].map(([v, l]) => `<option value="${v}" ${(f.fmt || '') === v ? 'selected' : ''}>${l}</option>`).join('')}</select>`}</div>`).join('')}
       <div class="ccd-row"><label><input type="checkbox" data-set="mdBullet" ${S.mdBullet !== false ? 'checked' : ''}> Start each line with a bullet (- ) when the checkbox piece is off</label></div>
       <div class="ccd-row"><label><input type="checkbox" data-set="mdLink" ${S.mdLink !== false ? 'checked' : ''}> Make the title a link (off = plain text)</label></div>
       <div class="ccd-row"><label><input type="checkbox" data-set="weekSepMd" ${S.weekSepMd ? 'checked' : ''}> Week headings in the markdown copy</label></div>
@@ -222,8 +223,8 @@
       <div class="ccd-row"><label>Actual due date and time</label><select data-set="mdDueMode">${[['differs', 'Only when the copied date was moved earlier'], ['always', 'Always']].map(([v, l]) => `<option value="${v}" ${S.mdDueMode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <small data-wiz="keep">Preview of copied lines (your coursework, with these settings):</small>
       <pre class="ccd-mdprev" data-wiz="keep">${esc((() => { const ws = (workAll || []).filter((x) => x.date).slice(0, 3); return ws.length ? ws.map((w) => workLine(w)).join('\n') : '(no coursework loaded yet)'; })())}</pre>
-      <small data-wiz="adv">With week headings turned on (above), the export is split by week first and the choice above groups inside each week; days or courses with no work that week are left out.</small>
-      <small data-wiz="adv">The "Actual due date and time" piece only appears when the "Date" piece is the day before; turn off "Date" and on "Actual due date" to show only real dates (set the mode to Always).</small>
+      <small>With week headings turned on (above), the export is split by week first and the choice above groups inside each week; days or courses with no work that week are left out.</small>
+      <small>The "Actual due date and time" piece only appears when the "Date" piece is the day before; turn off "Date" and on "Actual due date" to show only real dates (set the mode to Always).</small>
 
       <h3 id="ccd-s-notifs">Notifications</h3>
       ${num('notifPerPage', 'Notifications per page', 1)}

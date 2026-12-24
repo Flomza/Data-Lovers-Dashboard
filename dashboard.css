@@ -525,9 +525,11 @@ input.ccd-bar-input, .bl-mode-bars [data-bl][type="number"] { color:transparent 
 .ccd-wiz-text { font-size:13px; line-height:1.5; color:var(--text); }
 .ccd-wiz-text p { margin:0 0 7px; }
 .ccd-wiz-dots { display:flex; gap:4px; }
-.ccd-wiz-dots span { flex:1; height:4px; border-radius:2px; background:var(--line); }
-.ccd-wiz-dots span.done { background:var(--accent); opacity:.45; }
-.ccd-wiz-dots span.on { background:var(--accent); }
+/* progress segments are buttons: jump to any step (a 4px bar inside a taller click target) */
+#ccd-root .ccd-wiz-dots button { flex:1; height:12px; padding:0; border:0; border-radius:2px; cursor:pointer; background:linear-gradient(var(--line), var(--line)) center / 100% 4px no-repeat; }
+#ccd-root .ccd-wiz-dots button.done { background-image:linear-gradient(color-mix(in srgb, var(--accent) 45%, transparent), color-mix(in srgb, var(--accent) 45%, transparent)); }
+#ccd-root .ccd-wiz-dots button.on { background-image:linear-gradient(var(--accent), var(--accent)); }
+#ccd-root .ccd-wiz-dots button:hover:not(.on) { background-size:100% 6px; }
 .ccd-crw { display:flex; flex-direction:column; align-items:flex-end; gap:2px; }
 .ccd-zero { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; color:var(--muted); white-space:nowrap; }
 
@@ -555,3 +557,14 @@ input.ccd-bar-input, .bl-mode-bars [data-bl][type="number"] { color:transparent 
 .ccd-wiz-text ul.ccd-wiz-list li { margin:2px 0; }
 .ccd-wiz-text code { font-size:12px; }
 .ccd-mdprev { margin:4px 0 8px; padding:8px 10px; background:var(--bg); border:1px solid var(--line); border-radius:6px; font-size:11.5px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+
+/* ---- v0.2.4: setup layout - only the step bar stays pinned; explanations scroll; piece descriptions; no cut-off choices ---- */
+.ccd-wiz-head { gap:4px; padding-top:14px; }
+.ccd-wiz-intro { padding:10px 0 8px; margin-bottom:6px; border-bottom:1px solid var(--line); }
+.ccd-mdname { display:flex; flex-direction:column; line-height:1.3; }
+.ccd-mdname small { color:var(--muted); font-size:11px; }
+.ccd-mdrow { align-items:flex-start; }
+.ccd-mdrow .ccd-mv, .ccd-mdrow select.ccd-mdfmt { margin-top:2px; }
+.ccd-drawer .ccd-row { flex-wrap:wrap; }
+.ccd-drawer .ccd-row > label { flex:1 1 170px; }
+#ccd-root .ccd-drawer .ccd-row > select { flex:0 0 auto; max-width:100%; }

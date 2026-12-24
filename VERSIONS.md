@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 0.2.4
+- **Setup layout:** only the step number, progress bar and title stay pinned at the top. The explanation scrolls away with the settings, so the settings get most of the panel.
+- **Jump between steps:** click any segment of the progress bar.
+- **Dates and times:** every setting on the main page (no Advanced section).
+- **Coursework list:** a shorter, simpler explanation.
+- **Due times:** the main page has only the 11:59 PM warning, what to do with early deadlines, and the cutoff time. Finish-by reminders moved to Advanced.
+- **Notifications:** every setting on the main page.
+- **Copying and exporting:** main and Advanced swapped. Up front: week headings, grouping, heading style, actual due date, and the preview. Advanced: exactly what each line contains. Each piece now has its description right beside it, here and in Settings.
+- **Settings panel:** a choice too wide for its line moves to its own line instead of being cut off. "Page by" now reads simply "Weeks" / "Number of items".
+
 ## 0.2.3
 - **Pin from search:** assignment results have a pin button. Keyboard: highlight an assignment, press → to reach its pin, Enter to open the choices, then ↑ ↓ and Enter to pick "This week only", "Always the current week", a custom week, or Unpin. ← or Esc steps back. The mouse works too, and the search stays open with your words.
 - **Setup covers every setting:** 12 steps. Each page shows its main settings up front, with the rest under a collapsible "Advanced settings for this page" (its open state is kept while you change things). New steps: Notifications, and Class cards and appearance (theme, course pictures, shortcut buttons).

@@ -112,6 +112,7 @@
     if (!el) return;
     const a = el.dataset.act;
     if (a === 'closedrawer' || a === 'cancel') return requestClose();
+    if (a === 'wizgo') { wizStep = Math.max(0, Math.min(WIZ.length - 1, Number(el.dataset.i) || 0)); refreshDrawer(); const d = root.querySelector('.ccd-drawer'); if (d) d.scrollTop = 0; return; }
     if (a === 'wiznext' || a === 'wizback') { wizStep = Math.max(0, Math.min(WIZ.length - 1, wizStep + (a === 'wiznext' ? 1 : -1))); refreshDrawer(); const d = root.querySelector('.ccd-drawer'); if (d) d.scrollTop = 0; return; }
     if (a === 'wizfinish' || a === 'wizskip') { wizStep = null; S.setupDone = true; saveSettings(); return applyDrawer(true); }
     if (a === 'wizard') { openWizard(); const d = root.querySelector('.ccd-drawer'); if (d) d.scrollTop = 0; return; }
