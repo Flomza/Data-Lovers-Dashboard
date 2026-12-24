@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 0.2.5
+- **Copy preview** (setup step and Settings > Coursework markdown): now built from made-up example assignments and classes, never your own coursework or your school's Canvas address. It shows the whole export: week headings and the line between weeks, group headings, a submitted item, an early deadline moved to the day before, and every piece and style you've turned on. It's kept short: two weeks, two examples each.
+- **Formatted preview:** under the raw text, the same export as Obsidian (or another markdown app) shows it, with headings, rules, task checkboxes, links, bold, italic, code and strikethrough.
+- **Fixed:** in the Due times step (and Settings), the big gap between "Due earlier than the cutoff" and its choice.
+
 ## 0.2.4
 - **Setup layout:** only the step number, progress bar and title stay pinned at the top. The explanation scrolls away with the settings, so the settings get most of the panel.
 - **Jump between steps:** click any segment of the progress bar.

@@ -568,3 +568,19 @@ input.ccd-bar-input, .bl-mode-bars [data-bl][type="number"] { color:transparent 
 .ccd-drawer .ccd-row { flex-wrap:wrap; }
 .ccd-drawer .ccd-row > label { flex:1 1 170px; }
 #ccd-root .ccd-drawer .ccd-row > select { flex:0 0 auto; max-width:100%; }
+
+/* ---- v0.2.5: stacked rows keep their natural height; markdown preview rendered like a notes app ---- */
+#ccd-root .ccd-drawer .ccd-row.ccd-row-stack > label { flex:0 0 auto; }
+.ccd-mdrender { margin:4px 0 10px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--panel); font-size:13px; line-height:1.45; }
+.ccd-mdrender .md-h2 { font-size:17px; font-weight:700; margin:10px 0 4px; }
+.ccd-mdrender .md-h3 { font-size:15px; font-weight:700; margin:8px 0 3px; }
+.ccd-mdrender .md-h4 { font-size:13.5px; font-weight:700; margin:6px 0 2px; }
+.ccd-mdrender > :first-child { margin-top:0; }
+.ccd-mdrender .md-p { margin:6px 0 2px; }
+.ccd-mdrender hr { border:0; border-top:1px solid var(--line); margin:10px 0; }
+.ccd-mdrender .md-li { padding:1px 0 1px 4px; }
+.ccd-mdrender .md-li input { margin:0 4px 0 0; vertical-align:-2px; }
+.ccd-mdrender .md-bul::before { content:"•"; display:inline-block; width:14px; color:var(--muted); }
+.ccd-mdrender .md-done { color:var(--muted); text-decoration:line-through; }
+.ccd-mdrender .md-a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+.ccd-mdrender code { font-size:12px; padding:0 4px; border-radius:4px; background:var(--bg); border:1px solid var(--line); }

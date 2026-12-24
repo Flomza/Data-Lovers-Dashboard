@@ -221,8 +221,10 @@
       <div class="ccd-row"><label>Group heading style</label><select data-set="mdHead">${[['bold', '**Bold line**'], ['h2', '## Heading 2'], ['h3', '### Heading 3'], ['plain', 'Plain line']].map(([v, l]) => `<option value="${v}" ${S.mdHead === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Between the pieces</label><select data-set="mdSep">${[[' - ', 'Dash  -'], [' | ', 'Bar  |'], [', ', 'Comma  ,'], [' · ', 'Dot  ·'], [' ', 'Space']].map(([v, l]) => `<option value="${esc(v)}" ${S.mdSep === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       <div class="ccd-row"><label>Actual due date and time</label><select data-set="mdDueMode">${[['differs', 'Only when the copied date was moved earlier'], ['always', 'Always']].map(([v, l]) => `<option value="${v}" ${S.mdDueMode === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-      <small data-wiz="keep">Preview of copied lines (your coursework, with these settings):</small>
-      <pre class="ccd-mdprev" data-wiz="keep">${esc((() => { const ws = (workAll || []).filter((x) => x.date).slice(0, 3); return ws.length ? ws.map((w) => workLine(w)).join('\n') : '(no coursework loaded yet)'; })())}</pre>
+      ${(() => { const md = mdPreview(); return md ? `<small data-wiz="keep">Preview with made-up example assignments (not your coursework), using these settings. As copied:</small>
+      <pre class="ccd-mdprev" data-wiz="keep">${esc(md)}</pre>
+      <small data-wiz="keep">As it looks in Obsidian (or another markdown app):</small>
+      <div class="ccd-mdrender" data-wiz="keep">${mdToHtml(md)}</div>` : ''; })()}
       <small>With week headings turned on (above), the export is split by week first and the choice above groups inside each week; days or courses with no work that week are left out.</small>
       <small>The "Actual due date and time" piece only appears when the "Date" piece is the day before; turn off "Date" and on "Actual due date" to show only real dates (set the mode to Always).</small>
 

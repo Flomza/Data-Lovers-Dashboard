@@ -7,7 +7,7 @@
     const c = courseById(w.courseId), e = effDate(w);
     const cell = {
       title: () => (S.mdLink === false ? w.title : `[${w.title.replace(/([\[\]])/g, '\\$1')}](${abs(w.url)})`),
-      course: () => dn(c),
+      course: () => w.sampleCourse || dn(c),   // sampleCourse: the made-up examples in the settings preview
       date: () => (e ? fmtDate(e) : 'No due date'),
       weekday: () => (e ? weekday(e) : ''),
       time: () => (w.date ? fmtTime(w.date) : ''),
@@ -26,16 +26,51 @@
     return box + parts.join(S.mdSep == null ? ' - ' : S.mdSep);
   }
   let lastMdN = 0;
-  function buildMarkdown(onlyWeek = null) {
-    const list = filteredWork().filter((w) => onlyWeek === null || String(groupKey(w)) === String(onlyWeek));
-    lastMdN = list.length;
+  // ----- settings preview: a short real sample that shows every part of the export -----
+  // made-up examples (never your real coursework): this week and next, picked to show every part of the export -
+  // a moved early-morning deadline, a submitted item, different classes, weekdays and dates
+  function mdSample() {
+    const wk0 = wkOf(new Date()), at = (week, day, h, m) => { const d = new Date(wk0); d.setDate(d.getDate() + week * 7 + day); d.setHours(h, m, 0, 0); return d; };
+    const ex = (n, title, course, date, points, weightPct, extra) => Object.assign({ key: 'example:' + n, title, courseId: 'example-' + n, sampleCourse: course,
+      url: `https://canvas.example.edu/courses/10${n}/assignments/${n}`, date, points, weightPct, score: null, complete: false, missing: false, late: false }, extra);
+    return [
+      ex(1, 'Reading Response 3', 'Intro to Psychology', at(0, 1, 23, 59), 20, 2.5),
+      ex(2, 'Lab Report 2', 'General Biology', at(0, 3, 8, 0), 50, 6, { complete: true, score: 46 }),
+      ex(3, 'Problem Set 5', 'Calculus I', at(1, 0, 23, 59), 30, 3),
+      ex(4, 'Essay Draft', 'English Composition', at(1, 4, 17, 0), 100, 10),
+    ];
+  }
+  const mdPreview = () => buildMarkdown(null, mdSample()).replace(/\n+$/, '');
+  function mdToHtml(md) {   // the export as Obsidian would show it (headings, rules, task boxes, links, bold, italic, code, strikethrough)
+    const inline = (t) => {
+      const codes = [];
+      t = esc(t).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return `\uE010${codes.length - 1}\uE011`; });
+      t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<span class="md-a" title="$2">$1</span>')
+        .replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, '$1<span class="md-a">$2</span>')
+        .replace(/\*\*\*([^*]+)\*\*\*/g, '<b><i>$1</i></b>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>')
+        .replace(/~~([^~]+)~~/g, '<s>$1</s>');
+      return t.replace(/\uE010(\d+)\uE011/g, (m, i) => `<code>${codes[i]}</code>`);
+    };
+    return md.split('\n').map((l) => {
+      let m;
+      if (!l.trim()) return '';
+      if (l.trim() === '---') return '<hr>';
+      if ((m = l.match(/^(#{2,4}) (.*)$/))) return `<div class="md-h${m[1].length}">${inline(m[2])}</div>`;
+      if ((m = l.match(/^- \[( |x)\] (.*)$/))) return `<div class="md-li"><input type="checkbox" disabled ${m[1] === 'x' ? 'checked' : ''}> <span${m[1] === 'x' ? ' class="md-done"' : ''}>${inline(m[2])}</span></div>`;
+      if ((m = l.match(/^- (.*)$/))) return `<div class="md-li md-bul">${inline(m[1])}</div>`;
+      return `<div class="md-p">${inline(l)}</div>`;
+    }).join('');
+  }
+  function buildMarkdown(onlyWeek = null, sample = null) {   // sample: build from these items instead (settings preview)
+    const list = sample || filteredWork().filter((w) => onlyWeek === null || String(groupKey(w)) === String(onlyWeek));
+    if (!sample) lastMdN = list.length;
     const byWeek = !!(S.weekSepMd && dateSort());              // week delimiters on: weeks first, then the chosen grouping inside each week
     const inner = S.mdGroup === 'course' || S.mdGroup === 'weekday' || S.mdGroup === 'date' ? S.mdGroup : null;
     const top = byWeek ? 'week' : (S.mdGroup === 'week' || S.mdGroup === 'course' || S.mdGroup === 'weekday' || S.mdGroup === 'date' ? S.mdGroup : 'none');
     const label = (w, mode) => {
       const e = effDate(w);
       if (mode === 'week') return weekText(groupKey(w));
-      if (mode === 'course') return dn(courseById(w.courseId));
+      if (mode === 'course') return w.sampleCourse || dn(courseById(w.courseId));
       if (mode === 'weekday') return e ? weekday(e) : 'No due date';
       return e ? `${weekday(e)} ${fmtDate(e)}` : 'No due date';
     };
